@@ -171,3 +171,4 @@ a.course-locked:not(.module-card):not(.lesson-row):not(.module-link):not(.toplin
 .activity-wide .course-content .career-promo{max-width:1000px;margin-left:auto;margin-right:auto}
 @media(max-width:1150px){.course-content .career-promo img{height:auto!important}}
 @media(max-width:760px){.course-content .career-promo h2{font-size:23px!important}}
+.footer-credit{margin:18px 0 0;padding-top:14px;border-top:1px solid #d7e4cb;font-size:12px;line-height:1.5;color:#49623e}.footer-credit a{color:#19553e;font-weight:700;text-decoration:underline;text-underline-offset:2px}.footer-credit a:hover{color:#24724f}
