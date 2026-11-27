@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robi · Retos de lógica en C++</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F6F2;--panel:#FFFFFF;--line:#E3E7EF;--ink:#141A2E;--body:#3D4660;--dim:#6B7490;
+  --orange:#F26B0F;--blue:#1F6FD6;--violet:#7A4DD8;--green:#1E9E5A;--teal:#0F8B8D;--red:#D93448;
+  --floor:#FFF6E6;--grass:#DDEFD6;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --lh:22px;
+  --ed-bg:#1A1F36;--ed-gut:#141830;--ed-ink:#E6E9F2;
+  --c-kw:#FF9F5A;--c-ty:#C39BFF;--c-fn:#6FB3FF;--c-sen:#4FD1C5;--c-num:#FFD166;--c-cm:#7C86A8;--c-str:#A5E075;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif}
+button,select{font-family:inherit}
+code,.mono{font-family:var(--mono)}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 28px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px}
+.logo span{color:var(--orange)}
+.sub{color:var(--dim);font-weight:700;font-size:15px}
+#levels{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.lv{border:2px solid var(--line);background:var(--panel);border-radius:12px;min-width:48px;padding:4px 8px;cursor:pointer;font-weight:900;font-size:16px;color:var(--body);line-height:1.1}
+.lv small{display:block;font-size:10px;color:var(--orange);letter-spacing:-1px;min-height:12px}
+.lv.on{border-color:var(--orange);background:#FFF1E6;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(360px,520px) minmax(420px,1fr) 285px;gap:20px;padding:20px 28px;align-items:start}
+@media (max-width:1250px){main{grid-template-columns:minmax(340px,480px) 1fr}#ref{grid-column:1/-1}}
+@media (max-width:820px){main{grid-template-columns:1fr;padding:14px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ttl{font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+#mission h2{margin:0 0 6px;font-size:24px;font-weight:900}
+#mission p{margin:0;color:var(--body);font-size:16px;line-height:1.45}
+#mission code{background:#EEF1F6;border-radius:6px;padding:1px 5px;font-size:14px;color:var(--ink)}
+#hintBox{display:none;margin-top:10px;background:#FFF6E6;border:1px dashed var(--orange);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--body);line-height:1.45}
+#hintBox code{background:#fff;border-radius:6px;padding:1px 5px;font-size:13.5px}
+.minibtn{margin-top:10px;border:0;background:none;color:var(--orange);font-weight:900;cursor:pointer;padding:0;font-size:15px}
+#boardWrap{margin-top:16px;display:flex;justify-content:center}
+#board{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #E8EDE3}
+.cell{position:absolute;display:flex;align-items:center;justify-content:center;user-select:none}
+.cell.f{background:var(--floor);box-shadow:inset 0 0 0 1px #F1E3C8}
+.cell.w{background:var(--grass)}
+.cell .e{transition:transform .35s,opacity .35s}
+.cell.got .e{transform:scale(0) rotate(180deg);opacity:0}
+#robot{position:absolute;display:flex;align-items:center;justify-content:center;transition:left var(--dur) ease-in-out,top var(--dur) ease-in-out,transform var(--dur) ease-in-out;z-index:2}
+#robot.shake{animation:shake .4s}
+@keyframes shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+#boom{position:absolute;z-index:3;font-size:34px;display:none;pointer-events:none}
+#status{margin-top:14px;min-height:46px;display:flex;align-items:center;gap:10px;background:#F1F3F7;border-radius:12px;padding:10px 14px;font-weight:800;font-size:16px;color:var(--body);line-height:1.35}
+#status.ok{background:#E3F4EA;color:var(--green)}
+#status.bad{background:#FBE6E9;color:var(--red)}
+#status code{font-family:var(--mono);font-size:14px;font-weight:700}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:900;font-size:16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.go{background:var(--green);color:#fff;box-shadow:0 4px 0 #157544}
+.btn.go:active{transform:translateY(3px);box-shadow:0 1px 0 #157544}
+.btn.sec{background:#EEF1F6;color:var(--ink)}
+.btn.stop{background:var(--red);color:#fff;box-shadow:0 4px 0 #a82536}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.speed{display:flex;align-items:center;gap:6px;color:var(--dim);font-weight:800;font-size:14px;margin-left:auto}
+
+/* ---------- editor ---------- */
+#ws .top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.file{font-family:var(--mono);font-size:13px;font-weight:700;background:#EEF1F6;color:var(--body);padding:4px 10px;border-radius:8px}
+#count{margin-left:auto;font-weight:900;font-size:15px;padding:4px 10px;border-radius:10px;background:#EEF1F6;color:var(--body)}
+#count.over{background:#FBE6E9;color:var(--red)}
+.ed{display:flex;height:460px;background:var(--ed-bg);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:15px;line-height:var(--lh);box-shadow:inset 0 0 0 1px #2A3050}
+.gut{width:46px;flex:none;background:var(--ed-gut);color:#5B6386;text-align:right;overflow:hidden;position:relative;user-select:none}
+#gutIn{padding:12px 10px 12px 0;will-change:transform}
+#gutIn div{height:var(--lh)}
+#gutIn div.err,#gutIn div.lerr{color:#FF6B7D;font-weight:700}
+#gutIn div.err::before,#gutIn div.lerr::before{content:'●';float:left;margin-left:8px;font-size:10px}
+#gutIn div.cur{color:#FFD43B;font-weight:700}
+.codewrap{position:relative;flex:1;overflow:hidden}
+#layer{position:absolute;top:0;left:0;padding:12px 16px;pointer-events:none;will-change:transform;z-index:1}
+#pre{margin:0;font:inherit;white-space:pre;color:var(--ed-ink);tab-size:4}
+#hlbox{position:absolute;top:0;left:0;right:0;pointer-events:none;will-change:transform;z-index:0}
+.hline{position:absolute;left:0;right:0;height:var(--lh);background:rgba(255,212,59,.16);box-shadow:inset 4px 0 0 #FFD43B;transition:top .12s}
+.hline.err{background:rgba(217,52,72,.30);box-shadow:inset 4px 0 0 #FF5468}
+#code{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:12px 16px;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:#fff;font:inherit;line-height:var(--lh);white-space:pre;overflow:auto;tab-size:4;z-index:2}
+#code::selection{background:rgba(111,179,255,.35)}
+#code[readonly]{caret-color:transparent;cursor:default}
+.t-kw{color:var(--c-kw);font-weight:700}
+.t-ty{color:var(--c-ty);font-weight:700}
+.t-fn{color:var(--c-fn);font-weight:700}
+.t-sen{color:var(--c-sen);font-weight:700}
+.t-num{color:var(--c-num)}
+.t-cm{color:var(--c-cm);font-style:italic}
+.t-pp{color:var(--c-ty)}
+.t-str{color:var(--c-str)}
+#lint{margin-top:10px;font-size:14px;font-weight:800;color:var(--dim);min-height:20px;display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+#lint.ok{color:var(--green)}
+#lint.warn{color:#B4540A}
+.tip{font-size:13px;color:var(--dim);font-weight:700;margin:8px 0 0;line-height:1.45}
+.tip kbd{font-family:var(--mono);font-size:12px;background:#EEF1F6;border-radius:5px;padding:1px 5px;border:1px solid var(--line)}
+
+/* ---------- referencia ---------- */
+#ref .grp{font-size:12px;font-weight:900;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px}
+#ref .grp:first-of-type{margin-top:0}
+.fn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#FAFBFD;border-radius:12px;padding:9px 11px;margin:0 0 8px;cursor:pointer;transition:border-color .15s,transform .1s}
+.fn:hover{border-color:var(--orange);background:#FFF8F1}
+.fn:active{transform:scale(.98)}
+.fn code{display:block;font-size:12px;font-weight:700;white-space:pre;overflow:hidden;color:var(--ink)}
+.fn code .t-fn{color:var(--blue)}.fn code .t-sen{color:var(--teal)}.fn code .t-kw{color:var(--orange)}.fn code .t-ty{color:var(--violet)}.fn code .t-num{color:#B07A00}.fn code .t-cm{color:var(--dim)}
+.fn .d{display:block;font-size:13px;color:var(--body);font-weight:700;margin-top:3px;line-height:1.35}
+.fn{position:relative}
+.fn.new{border-color:var(--orange);box-shadow:0 0 0 3px #FFE6D2}
+.fn .nb{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:var(--orange);border-radius:6px;padding:1px 6px;margin-bottom:5px;letter-spacing:.5px}
+#ref .note{font-size:13px;color:var(--dim);font-weight:700;margin-top:12px;line-height:1.45}
+.locked .fn{pointer-events:none;opacity:.6}
+
+/* jugador, bloqueo, overlays */
+.hright{display:flex;gap:12px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:7px 12px;font-weight:800;background:var(--panel);cursor:pointer;font-size:15px;color:var(--ink)}
+.who:hover{border-color:var(--orange)}
+#certTop{display:none;padding:9px 14px;font-size:15px}
+.lv.lock{opacity:.5;cursor:not-allowed;background:#F1F3F7}
+.ov{position:fixed;inset:0;background:rgba(20,26,46,.55);display:none;align-items:center;justify-content:center;z-index:25;padding:20px}
+.ov .box{background:#fff;border-radius:24px;padding:30px 34px;max-width:460px;width:100%;text-align:center;animation:pop .35s}
+.ov h3{margin:0 0 8px;font-size:28px;font-weight:900}
+.ov p{color:var(--body);font-size:16px;line-height:1.45;margin:0 0 14px}
+.inp{width:100%;font:inherit;font-size:18px;font-weight:800;padding:12px 14px;border:2px solid var(--line);border-radius:12px;margin:2px 0 8px;outline:0;color:var(--ink)}
+.inp:focus{border-color:var(--orange)}
+.ferr{color:var(--red);font-weight:800;font-size:14px;min-height:20px;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#adminModal .box{text-align:left}
+#adminModal .btn{margin:0 6px 8px 0}
+#certModal{z-index:40;overflow:auto}
+#certModal .cbox{max-width:1040px;width:100%;background:#fff;border-radius:20px;padding:18px;animation:pop .35s;margin:auto}
+#certImg{width:100%;border-radius:10px;display:block;box-shadow:0 0 0 1px var(--line)}
+.certActions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body>*:not(#certModal){display:none!important}
+  #certModal{position:static!important;display:block!important;background:none!important;padding:0!important}
+  #certModal .cbox{padding:0!important;max-width:none!important;border-radius:0!important;animation:none!important}
+  #certImg{box-shadow:none;border-radius:0}
+  .certActions{display:none!important}
+}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(20,26,46,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#modal .box{background:#fff;border-radius:24px;padding:30px 34px;max-width:440px;width:100%;text-align:center;animation:pop .35s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+#modal h3{margin:0;font-size:30px;font-weight:900}
+#mStars{font-size:44px;margin:12px 0;letter-spacing:6px}
+#mStars .off{filter:grayscale(1);opacity:.3}
+#modal p{color:var(--body);font-size:16px;line-height:1.45;margin:0 0 18px}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">🤖 Robi <span>· retos de lógica en C++</span></div>
+    <div class="sub">Escribe un programa en C++ y guía a Robi hasta la meta.</div>
+  </div>
+  <div class="hright">
+    <button class="who" id="whoBtn" title="Cambiar nombre">👤 <span id="whoName">Jugador</span> ✏️</button>
+    <button class="btn go" id="certTop">🎓 Mi certificado</button>
+    <div id="levels"></div>
+  </div>
+</header>
+
+<main>
+  <section id="stage" class="card">
+    <div id="mission">
+      <p class="ttl" id="lvTag">Reto 1</p>
+      <h2 id="lvName"></h2>
+      <p id="lvText"></p>
+      <button class="minibtn" id="hintBtn">💡 Ver pista</button>
+      <div id="hintBox"></div>
+    </div>
+    <div id="boardWrap"><div id="board"></div></div>
+    <div id="status">👋 Escribe tu programa y presiona ▶ Ejecutar.</div>
+    <div class="controls">
+      <button class="btn go" id="runBtn">▶ Ejecutar</button>
+      <button class="btn sec" id="resetBtn">↺ Reiniciar</button>
+      <label class="speed">🐢 <input type="range" id="speed" min="1" max="5" value="3"> 🐇</label>
+    </div>
+  </section>
+
+  <section id="ws" class="card">
+    <div class="top">
+      <p class="ttl" style="margin:0">Tu programa</p>
+      <span class="file">robi.cpp</span>
+      <span id="count">0 instrucciones</span>
+      <button class="btn sec" id="clearBtn" style="padding:6px 12px;font-size:14px" title="Volver al código inicial">🗑 Empezar de nuevo</button>
+    </div>
+    <div class="ed">
+      <div class="gut"><div id="gutIn"></div></div>
+      <div class="codewrap">
+        <div id="hlbox"></div>
+        <div id="layer"><pre id="pre"></pre></div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Editor de código C++"></textarea>
+      </div>
+    </div>
+    <div id="lint"></div>
+    <p class="tip"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> ejecuta el programa · <kbd>Tab</kbd> agrega sangría · Tu código se guarda solo.</p>
+  </section>
+
+  <section id="ref" class="card">
+    <p class="ttl">Funciones de Robi</p>
+    <div id="refList"></div>
+    <div class="note">Toca una función para insertarla donde está el cursor.<br><br><b>¿Qué cuenta como instrucción?</b> Cada llamada como <code>avanzar();</code> y cada <code>for</code>, <code>while</code> e <code>if</code>. No cuentan las llaves, <code>int main()</code>, las variables ni <code>return</code>.</div>
+  </section>
+</main>
+
+<div id="modal"><div class="box">
+  <h3 id="mTitle">¡Reto superado! 🎉</h3>
+  <div id="mStars"></div>
+  <p id="mText"></p>
+  <button class="btn go" id="certBtn">🎓 Ver mi certificado</button>
+  <button class="btn go" id="nextBtn">Siguiente reto ▶</button>
+  <button class="btn sec" id="stayBtn" style="margin-top:8px">Quedarme aquí</button>
+</div></div>
+
+<!-- Nombre del jugador -->
+<div id="nameModal" class="ov"><div class="box">
+  <div style="font-size:56px;line-height:1">🤖</div>
+  <h3>¡Hola! Soy Robi</h3>
+  <p>¿Cómo te llamas? Tu nombre aparecerá en tu <b>certificado</b> cuando completes los 8 retos.</p>
+  <input id="nameInp" class="inp" maxlength="40" placeholder="Escribe tu nombre completo" autocomplete="name">
+  <div id="nameErr" class="ferr"></div>
+  <div class="row">
+    <button class="btn go" id="nameOk">¡Empezar! ▶</button>
+    <button class="btn sec" id="nameCancel">Cancelar</button>
+  </div>
+</div></div>
+
+<!-- Certificado -->
+<div id="certModal" class="ov"><div class="cbox">
+  <img id="certImg" alt="Certificado de logro">
+  <div class="certActions">
+    <button class="btn go" id="certDl">⬇ Descargar imagen</button>
+    <button class="btn sec" id="certPrint">🖨 Imprimir o guardar PDF</button>
+    <button class="btn sec" data-close>Cerrar</button>
+  </div>
+</div></div>
+
+<!-- Modo administrador (Ctrl + Shift + A, o abrir la página con ?admin) -->
+<div id="adminModal" class="ov"><div class="box">
+  <h3>🔧 Modo administrador</h3>
+  <div id="adminLock">
+    <p>Escribe el PIN de administrador.</p>
+    <input id="pinInp" class="inp" type="password" autocomplete="off">
+    <div id="pinErr" class="ferr"></div>
+    <button class="btn go" id="pinOk">Entrar</button><button class="btn sec" data-close>Cerrar</button>
+  </div>
+  <div id="adminPanel" hidden>
+    <p class="ttl">Probar el certificado</p>
+    <input id="admName" class="inp" maxlength="40" placeholder="Nombre para el certificado">
+    <div style="margin-top:6px"><button class="btn go" id="admCert">🎓 Ver certificado de prueba</button></div>
+    <p class="ttl" style="margin-top:14px">Niveles</p>
+    <button class="btn sec" id="admUnlock">🔓 Desbloquear todos (solo esta sesión)</button>
+    <button class="btn sec" id="admReset">🗑 Borrar progreso y nombre</button>
+    <button class="btn sec" data-close>Cerrar</button>
+  </div>
+</div></div>
+
+<script>
+// =====================================================================
+//  API de Robi (funciones preconfiguradas)
+// =====================================================================
+const ACTS={
+  avanzar:{step:{a:'move'},sig:'avanzar();',desc:'Mueve a Robi una casilla hacia donde mira.'},
+  girarIzquierda:{step:{a:'turn',d:-1},sig:'girarIzquierda();',desc:'Robi gira 90° a su izquierda (sin moverse).'},
+  girarDerecha:{step:{a:'turn',d:1},sig:'girarDerecha();',desc:'Robi gira 90° a su derecha (sin moverse).'}
+};
+const SENS={
+  hayCamino:{fn:st=>pathFree(st,'ahead'),sig:'hayCamino()',desc:'true si la casilla de enfrente está libre.'},
+  hayCaminoIzquierda:{fn:st=>pathFree(st,'left'),sig:'hayCaminoIzquierda()',desc:'true si hay camino a la izquierda de Robi.'},
+  hayCaminoDerecha:{fn:st=>pathFree(st,'right'),sig:'hayCaminoDerecha()',desc:'true si hay camino a la derecha de Robi.'},
+  enMeta:{fn:st=>st.won,sig:'enMeta()',desc:'true cuando Robi ya llegó a la bandera 🏁.'}
+};
+const CTRL={
+  for:{sig:'for (int i = 0; i < 3; i++) {\n    …\n}',desc:'Repite lo que está entre llaves un número fijo de veces.',snip:'for (int i = 0; i < 3; i++) {\n    |\n}'},
+  while:{sig:'while (!enMeta()) {\n    …\n}',desc:'Repite mientras la condición sea verdadera.',snip:'while (!enMeta()) {\n    |\n}'},
+  if:{sig:'if (hayCamino()) {\n    …\n} else {\n    …\n}',desc:'Decide: hace una cosa si la condición es verdadera y otra si no.',snip:'if (hayCamino()) {\n    |\n} else {\n    \n}'}
+};
+const FEAT_LABEL={for:'El ciclo for',while:'El ciclo while',if:'La instrucción if',do:'El ciclo do … while'};
+const ALIAS={move:'avanzar',forward:'avanzar',moveForward:'avanzar',avanza:'avanzar',adelante:'avanzar',mover:'avanzar',
+  turnLeft:'girarIzquierda',turnRight:'girarDerecha',izquierda:'girarIzquierda',derecha:'girarDerecha',
+  girarIzq:'girarIzquierda',girarDer:'girarDerecha',girar_izquierda:'girarIzquierda',girar_derecha:'girarDerecha',
+  hayCaminoAdelante:'hayCamino',llegue:'enMeta',llego:'enMeta',meta:'enMeta'};
+
+// =====================================================================
+//  Niveles
+// =====================================================================
+const A1=['avanzar'],A2=[...A1,'girarIzquierda','girarDerecha'],A3=[...A2,'for'],
+      A4=[...A3,'while','if','hayCamino','hayCaminoIzquierda','hayCaminoDerecha','enMeta'];
+const LEVELS=[
+ {name:'Primeros pasos',dir:'E',api:A1,max:0,best:4,
+  text:'Lleva a Robi hasta la bandera 🏁. Cada vez que escribes <code>avanzar();</code> se mueve una casilla hacia donde mira. ¡No olvides el punto y coma!',
+  hint:'Cuenta las casillas entre Robi y la bandera, y escribe un <code>avanzar();</code> por cada una, uno por línea.',
+  grid:['#######','#######','#S...G#','#######','#######']},
+ {name:'A la vuelta de la esquina',dir:'E',api:A2,max:0,best:7,
+  text:'Ahora hay que girar con <code>girarIzquierda();</code> y <code>girarDerecha();</code>. Ojo: izquierda y derecha son desde el punto de vista de Robi.',
+  hint:'Avanza hasta la esquina, escribe <code>girarIzquierda();</code> y sigue avanzando.',
+  grid:['#######','#####G#','#####.#','#S....#','#######']},
+ {name:'Zigzag',dir:'E',api:A2,max:0,best:13,
+  text:'Sube la escalera hasta la bandera. Necesitarás varios giros.',
+  hint:'<code>avanzar();</code> <code>girarIzquierda();</code> <code>avanzar();</code> <code>girarDerecha();</code>… ¿notas que algo se repite?',
+  grid:['#######','####.G#','###..##','##..###','#S.####','#######']},
+ {name:'¡El ciclo for!',dir:'E',api:A3,max:2,best:2,
+  text:'Llega a la bandera usando como máximo 2 instrucciones. Un ciclo <code>for</code> repite varias veces lo que pongas entre sus llaves <code>{ }</code>.',
+  hint:'Pon <code>avanzar();</code> dentro de las llaves de un <code>for</code>. ¿Cuántas veces debe repetirse? Cambia el número en <code>i &lt; 3</code>.',
+  grid:['#########','#########','#S.....G#','#########','#########']},
+ {name:'Escalera con bucle',dir:'E',api:A3,max:6,best:6,
+  text:'Una escalera más alta, pero ahora con máximo 6 instrucciones. Encuentra el patrón de un escalón.',
+  hint:'Primero un <code>avanzar();</code>. Luego un <code>for</code> de 4 vueltas con: <code>girarIzquierda();</code> <code>avanzar();</code> <code>girarDerecha();</code> <code>avanzar();</code>',
+  grid:['########','#####.G#','####..##','###..###','##..####','#S.#####','########']},
+ {name:'Ronda de estrellas',dir:'E',api:A3,max:4,best:4,
+  text:'Recoge las 4 estrellas ⭐ con máximo 4 instrucciones. Aquí no hay bandera: ganas al tener todas.',
+  hint:'Un lado del cuadrado es «avanzar 3 veces y girar». ¡Puedes poner un <code>for</code> dentro de otro <code>for</code>! Usa otra variable para el de adentro, como <code>j</code>.',
+  grid:['######','#S..*#','#*##.#','#.##.#','#*..*#','######']},
+ {name:'¿Hay camino?',dir:'E',api:A4,max:4,best:4,
+  text:'Robi no sabe cuántas casillas hay hasta cada esquina. Usa <code>while</code>, <code>if</code> y el sensor <code>hayCamino()</code> para que decida solo. Máximo 4 instrucciones.',
+  hint:'<code>while (!enMeta())</code> → dentro: <code>if (hayCamino())</code> avanza; <code>else</code> gira a la izquierda.',
+  grid:['########','##.....#','##.###.#','##..G#.#','######.#','#S.....#','########']},
+ {name:'El laberinto',dir:'E',api:A4,max:8,best:7,
+  text:'El reto final: un laberinto con caminos sin salida. Haz que Robi lo resuelva solo, con máximo 8 instrucciones.',
+  hint:'Regla de la mano derecha: si <code>hayCaminoDerecha()</code>, gira a la derecha y avanza. Si no: si <code>hayCamino()</code>, avanza; si no, gira a la izquierda. (Puedes usar <code>else if</code>.)',
+  grid:['#########','#S..#...#','###.#.#.#','#...#.#.#','#.###.#.#','#.....#.#','#.###.###','#...#..G#','#########']}
+];
+const TEMPLATE='#include "robi.h"\n\nint main() {\n    // Escribe aquí tus instrucciones\n    \n\n    return 0;\n}\n';
+const DR=[-1,0,1,0],DC=[0,1,0,-1],DIRS={N:0,E:1,S:2,W:3},LIMIT=1500;
+const DECOR=['🌳','🌲','🪨','🌷','🌳','🍄'];
+
+// =====================================================================
+//  Compilador: tokens → árbol → revisión
+// =====================================================================
+function CE(line,msg){const e=new Error(msg);e.line=line;e.ce=true;return e}
+function RE(line,msg){const e=new Error(msg);e.line=line;e.rt=true;return e}
+const KW=new Set(['int','bool','void','for','while','do','if','else','return','break','continue','true','false','using','namespace','const','char','float','double','string','auto']);
+const OPS2=['<<','>>','++','--','+=','-=','*=','/=','%=','==','!=','<=','>=','&&','||','::','->'];
+const OPS1='(){};,=<>+-*/%!&|.[]:?';
+
+function tokenize(src){
+  const T=[];let i=0,line=1;const n=src.length;
+  while(i<n){
+    const ch=src[i];
+    if(ch==='\n'){line++;i++;continue}
+    if(/\s/.test(ch)){i++;continue}
+    if(ch==='/'&&src[i+1]==='/'){while(i<n&&src[i]!=='\n')i++;continue}
+    if(ch==='/'&&src[i+1]==='*'){const sl=line;i+=2;while(i<n&&!(src[i]==='*'&&src[i+1]==='/')){if(src[i]==='\n')line++;i++}
+      if(i>=n)throw CE(sl,'Un comentario /* nunca se cerró. Ciérralo con */');i+=2;continue}
+    if(ch==='#'){let j=i;while(j<n&&src[j]!=='\n')j++;T.push({t:'pp',v:src.slice(i,j),line,pos:i,end:j});i=j;continue}
+    if(/[A-Za-z_]/.test(ch)){let j=i;while(j<n&&/\w/.test(src[j]))j++;T.push({t:'id',v:src.slice(i,j),line,pos:i,end:j});i=j;continue}
+    if(/\d/.test(ch)){let j=i;while(j<n&&/\d/.test(src[j]))j++;
+      if(src[j]==='.'&&/\d/.test(src[j+1]||''))throw CE(line,'Aquí solo se usan números enteros (sin punto decimal).');
+      if(/[A-Za-z_]/.test(src[j]||''))throw CE(line,'Un nombre no puede empezar con un número.');
+      T.push({t:'num',v:+src.slice(i,j),line,pos:i,end:j});i=j;continue}
+    if(ch==='"'||ch==="'"){let j=i+1;while(j<n&&src[j]!==ch&&src[j]!=='\n')j++;T.push({t:'str',v:src.slice(i,j+1),line,pos:i,end:j+1});i=j+1;continue}
+    const two=src.substr(i,2);
+    if(OPS2.includes(two)){T.push({t:'op',v:two,line,pos:i,end:i+2});i+=2;continue}
+    if(OPS1.includes(ch)){T.push({t:'op',v:ch,line,pos:i,end:i+1});i++;continue}
+    throw CE(line,`No reconozco el símbolo «${ch}».`);
+  }
+  T.push({t:'eof',v:'',line,pos:n,end:n});
+  return T;
+}
+
+function parse(src){
+  const T=tokenize(src);let p=0;
+  const pk=(o=0)=>T[Math.min(p+o,T.length-1)],nx=()=>T[p++];
+  const isOp=(v,o=0)=>{const t=pk(o);return t.t==='op'&&t.v===v};
+  const isId=(v,o=0)=>{const t=pk(o);return t.t==='id'&&t.v===v};
+  const prevLine=()=>T[Math.max(0,p-1)].line;
+  const text=(a,b)=>src.slice(T[a].pos,T[b-1].end).replace(/\s+/g,' ');
+  const desc=t=>t.t==='eof'?'el final del código':`«${t.v}»`;
+  function semi(what){
+    if(isOp(';')){p++;return}
+    throw CE(prevLine(),`Falta un punto y coma «;» al final${what?' de '+what:''}.`);
+  }
+  // ---- nivel superior ----
+  const funcs={},loose=[],globals=[];let main=null;
+  while(pk().t!=='eof'){
+    const t=pk();
+    if(t.t==='pp'){p++;continue}
+    if(isId('using')){while(!isOp(';')&&pk().t!=='eof')p++;semi('using namespace std');continue}
+    if(t.t==='id'&&['int','void','bool'].includes(t.v)&&pk(1).t==='id'&&isOp('(',2)){parseFunc();continue}
+    if(isOp('}'))throw CE(t.line,'Hay una llave «}» de más: no corresponde a ninguna «{».');
+    loose.push(parseStmt());
+  }
+  if(main){
+    for(const s of loose){
+      if(s.k==='decl')globals.push(s);
+      else if(s.k!=='empty')throw CE(s.line,'Esta instrucción está fuera de main(). Muévela dentro de las llaves { } de main.');
+    }
+  }else{
+    main={name:'main',params:[],body:{k:'block',body:loose,line:1},line:1};
+  }
+  return{main,funcs,globals};
+
+  function parseFunc(){
+    const rt=nx().v,nameT=nx(),name=nameT.v;p++;
+    const params=[];
+    if(isId('void')&&isOp(')',1))p++;
+    if(!isOp(')')){
+      for(;;){
+        const ty=pk();
+        if(!(ty.t==='id'&&(ty.v==='int'||ty.v==='bool')))throw CE(ty.line,'Cada parámetro necesita su tipo, por ejemplo: void caminar(int pasos)');
+        p++;const nm=pk();
+        if(nm.t!=='id'||KW.has(nm.v))throw CE(nm.line,'Falta el nombre del parámetro, por ejemplo: int pasos');
+        p++;params.push({type:ty.v,name:nm.v});
+        if(isOp(',')){p++;continue}break;
+      }
+    }
+    if(!isOp(')'))throw CE(prevLine(),`Falta cerrar el paréntesis «)» de ${name}(.`);
+    p++;
+    if(isOp(';'))throw CE(prevLine(),`Para crear la función ${name}() escribe su código entre llaves: ${rt} ${name}() { … }`);
+    if(!isOp('{'))throw CE(prevLine(),`Después de ${name}() van llaves { } con el código de la función.`);
+    const body=parseBlock();
+    if(name==='main'){
+      if(rt!=='int')throw CE(nameT.line,'En C++ la función principal se escribe int main().');
+      if(params.length)throw CE(nameT.line,'Aquí main() no recibe parámetros: escribe int main().');
+      if(main)throw CE(nameT.line,'Solo puede haber una función main().');
+      main={name,params,body,line:nameT.line};
+    }else{
+      if(rt!=='void')throw CE(nameT.line,`Por ahora tus funciones deben ser void, así: void ${name}() { … }`);
+      if(ACTS[name]||SENS[name])throw CE(nameT.line,`${name} ya es una función de Robi. Ponle otro nombre a la tuya.`);
+      if(funcs[name])throw CE(nameT.line,`Ya creaste una función llamada ${name}().`);
+      funcs[name]={name,params,body,line:nameT.line};
+    }
+  }
+  function parseBlock(){
+    const o=nx(),body=[];
+    while(!isOp('}')){
+      if(pk().t==='eof')throw CE(o.line,`Falta cerrar la llave «{» que abriste en la línea ${o.line}. Agrega una «}».`);
+      body.push(parseStmt());
+    }
+    p++;return{k:'block',body,line:o.line};
+  }
+  function parseCond(kw){
+    const kt=T[p-1];
+    if(!isOp('('))throw CE(kt.line,`Después de ${kw} va la condición entre paréntesis: ${kw} (condición)`);
+    p++;
+    if(isOp(')'))throw CE(kt.line,`La condición del ${kw} está vacía. Escribe algo como ${kw} (hayCamino())`);
+    const s=p,e=parseExpr(),txt=text(s,p);
+    if(!isOp(')'))throw CE(prevLine(),`Falta cerrar el paréntesis «)» de la condición del ${kw}.`);
+    p++;return{e,txt};
+  }
+  function parseBody(kw){
+    if(isOp(';'))throw CE(pk().line,`Ojo: hay un «;» justo después del ${kw}. Así el ${kw} no hace nada. Quítalo y usa llaves { }.`);
+    if(pk().t==='eof')throw CE(prevLine(),`Falta el código del ${kw}. Escríbelo entre llaves { }.`);
+    return parseStmt();
+  }
+  function parseDecl(inFor){
+    const tyT=nx(),ty=tyT.v;
+    if(!['int','bool'].includes(ty))throw CE(tyT.line,`En este juego las variables son int (números) o bool (true/false). Cambia ${ty} por int.`);
+    const vars=[];
+    for(;;){
+      const nm=pk();
+      if(nm.t!=='id'||KW.has(nm.v))throw CE(nm.line,`Después de ${ty} va el nombre de la variable, por ejemplo: ${ty} pasos = 3;`);
+      p++;
+      if(isOp('('))throw CE(nm.line,'Las funciones se crean fuera de main(). Mueve esta función arriba de main.');
+      let init=null;if(isOp('=')){p++;init=parseExpr()}
+      vars.push({name:nm.v,init,line:nm.line});
+      if(isOp(',')){p++;continue}break;
+    }
+    if(!isOp(';'))throw CE(prevLine(),inFor?'En el for, las tres partes se separan con «;» así: for (int i = 0; i < 3; i++)':'Falta un punto y coma «;» al final de la variable.');
+    p++;return{k:'decl',type:ty,vars,line:tyT.line};
+  }
+  function parseFor(t){
+    p++;
+    if(!isOp('('))throw CE(t.line,'Después de for van paréntesis: for (int i = 0; i < 3; i++)');
+    p++;
+    let init=null;
+    if(isOp(';'))p++;
+    else if(pk().t==='id'&&['int','bool','char','float','double','auto'].includes(pk().v))init=parseDecl(true);
+    else{init={k:'expr',e:parseExpr(),line:t.line};if(!isOp(';'))throw CE(prevLine(),'En el for, las tres partes se separan con «;» así: for (int i = 0; i < 3; i++)');p++}
+    let cond=null,txt='';const s=p;
+    if(!isOp(';')){cond=parseExpr();txt=text(s,p)}
+    if(!isOp(';'))throw CE(prevLine(),'En el for, las tres partes se separan con «;» así: for (int i = 0; i < 3; i++)');
+    p++;
+    const upd=[];
+    if(!isOp(')')){for(;;){upd.push(parseExpr());if(isOp(',')){p++;continue}break}}
+    if(!isOp(')'))throw CE(prevLine(),'Falta cerrar el paréntesis «)» del for.');
+    p++;
+    return{k:'for',init,cond,ctext:txt,upd,body:parseBody('for'),line:t.line};
+  }
+  function parseStmt(){
+    const t=pk();
+    if(t.t==='pp')throw CE(t.line,'Las líneas #include van al inicio del archivo, fuera de main().');
+    if(isOp('{'))return parseBlock();
+    if(isOp(';')){p++;return{k:'empty',line:t.line}}
+    if(isOp('}'))throw CE(t.line,'Hay una llave «}» de más: no corresponde a ninguna «{».');
+    if(t.t==='id'){
+      switch(t.v){
+        case'if':{p++;const c=parseCond('if'),th=parseBody('if');let el=null;
+          if(isId('else')){p++;el=parseBody('else')}
+          return{k:'if',cond:c.e,ctext:c.txt,then:th,else:el,line:t.line}}
+        case'else':throw CE(t.line,'Este else no tiene un if antes. Recuerda: if (condición) { … } else { … }');
+        case'while':{p++;const c=parseCond('while');return{k:'while',cond:c.e,ctext:c.txt,body:parseBody('while'),line:t.line}}
+        case'do':{p++;const body=parseBody('do');
+          if(!isId('while'))throw CE(prevLine(),'Después de do { … } va while (condición);');
+          p++;const c=parseCond('while');semi('do … while');
+          return{k:'do',cond:c.e,ctext:c.txt,body,line:t.line}}
+        case'for':return parseFor(t);
+        case'return':{p++;let e=null;if(!isOp(';'))e=parseExpr();semi('return');return{k:'ret',e,line:t.line}}
+        case'break':case'continue':p++;semi(t.v);return{k:t.v==='break'?'brk':'cont',line:t.line};
+        case'void':throw CE(t.line,'Las funciones se crean fuera de main(), no adentro.');
+        case'int':case'bool':case'char':case'float':case'double':case'string':case'auto':
+          if(isOp('(',2)&&pk(1).t==='id')throw CE(t.line,'Las funciones se crean fuera de main(), no adentro.');
+          return parseDecl(false);
+      }
+    }
+    const e=parseExpr();
+    if(e.k==='call'&&pk().t==='op'&&pk().v==='{')throw CE(prevLine(),`Para crear la función ${e.name}() escríbela fuera de main(): void ${e.name}() { … }`);
+    semi(e.k==='call'?e.name+'()':'');
+    return{k:'expr',e,line:t.line};
+  }
+  // ---- expresiones ----
+  function parseExpr(){return parseAssign()}
+  function parseAssign(){
+    if(pk().t==='id'&&pk(1).t==='op'&&['=','+=','-=','*=','/=','%='].includes(pk(1).v)){
+      const n=nx(),op=nx().v;
+      if(KW.has(n.v))throw CE(n.line,`No puedes asignarle un valor a «${n.v}».`);
+      return{k:'asg',op,name:n.v,e:parseAssign(),line:n.line};
+    }
+    return bin(0);
+  }
+  function bin(lvl){
+    const L=[['||'],['&&'],['==','!='],['<','>','<=','>='],['+','-'],['*','/','%']];
+    if(lvl===L.length)return unary();
+    let a=bin(lvl+1);
+    while(pk().t==='op'&&L[lvl].includes(pk().v)){const o=nx();a={k:'bin',op:o.v,a,b:bin(lvl+1),line:o.line}}
+    if(lvl===0&&pk().t==='op'&&(pk().v==='&'||pk().v==='|'))throw CE(pk().line,`Para «y» se usa && y para «o» se usa || (dos símbolos).`);
+    return a;
+  }
+  function unary(){
+    const t=pk();
+    if(t.t==='op'&&['!','-','+'].includes(t.v)){p++;return{k:'un',op:t.v,a:unary(),line:t.line}}
+    if(t.t==='op'&&(t.v==='++'||t.v==='--')){p++;const n=pk();if(n.t!=='id')throw CE(t.line,`Después de ${t.v} va el nombre de una variable.`);p++;return{k:'inc',op:t.v,name:n.v,pre:true,line:t.line}}
+    let e=primary();
+    if(e.k==='var'&&pk().t==='op'&&(pk().v==='++'||pk().v==='--'))e={k:'inc',op:nx().v,name:e.name,pre:false,line:e.line};
+    return e;
+  }
+  function primary(){
+    const t=pk();
+    if(t.t==='num'){p++;return{k:'num',v:t.v,line:t.line}}
+    if(t.t==='str')throw CE(t.line,'En este juego no se usan textos entre comillas. Robi solo entiende las funciones de la lista.');
+    if(t.t==='id'){
+      if(t.v==='true'||t.v==='false'){p++;return{k:'bool',v:t.v==='true',line:t.line}}
+      if(t.v==='cout'||t.v==='cin'||t.v==='std'||t.v==='printf')throw CE(t.line,`${t.v} no está disponible aquí: Robi no muestra texto. Usa las funciones de la lista.`);
+      if(KW.has(t.v))throw CE(t.line,`No esperaba la palabra «${t.v}» aquí.`);
+      p++;
+      if(isOp('(')){
+        p++;const args=[];
+        if(!isOp(')')){for(;;){args.push(parseExpr());if(isOp(',')){p++;continue}break}}
+        if(!isOp(')'))throw CE(prevLine(),`Falta cerrar el paréntesis «)» de ${t.v}(.`);
+        p++;return{k:'call',name:t.v,args,line:t.line};
+      }
+      return{k:'var',name:t.v,line:t.line};
+    }
+    if(isOp('(')){p++;const e=parseExpr();if(!isOp(')'))throw CE(prevLine(),'Falta cerrar un paréntesis «)».');p++;return e}
+    if(t.t==='eof')throw CE(prevLine(),'El código terminó antes de tiempo. ¿Te faltó algo al final?');
+    if(isOp('<<'))throw CE(t.line,'«<<» se usa con cout, que no está disponible aquí.');
+    throw CE(t.line,`No esperaba ${desc(t)} aquí.`);
+  }
+}
+
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+
+function analyze(P,lv){
+  const allowed=new Set(lv.api);
+  const need=(f,line)=>{if(!allowed.has(f)){const at=LEVELS.findIndex(l=>l.api.includes(f));
+    const lab=FEAT_LABEL[f]||(f+'()');throw CE(line,`${lab} todavía no está disponible: lo desbloqueas en el reto ${at+1}.`)}};
+  const scopeHas=(sc,n)=>{for(let s=sc;s;s=s.par)if(s.v.has(n))return true;return false};
+  const scopeVars=sc=>{const o=[];for(let s=sc;s;s=s.par)o.push(...s.v);return o};
+  function unknown(name,line,kind,sc){
+    if(ALIAS[name]&&(allowed.has(ALIAS[name])))throw CE(line,`No conozco ${name}. En este juego se escribe ${ALIAS[name]}${ACTS[ALIAS[name]]?'();':'()'}`);
+    const fnC=[...Object.keys(ACTS),...Object.keys(SENS)].filter(x=>allowed.has(x)).concat(Object.keys(P.funcs));
+    const vC=scopeVars(sc);
+    const cands=kind==='fn'?fnC:[...vC,...fnC];
+    const ci=cands.find(c=>c.toLowerCase()===name.toLowerCase());
+    if(ci)throw CE(line,`En C++ importan las mayúsculas y minúsculas: escribe ${ci} en lugar de ${name}.`);
+    let best=null,bd=99;for(const c of cands){const d=lev(name.toLowerCase(),c.toLowerCase());if(d<bd){bd=d;best=c}}
+    const isF=best&&!vC.includes(best);
+    if(best&&bd<=Math.max(2,Math.floor(name.length/4)))throw CE(line,`No conozco «${name}». ¿Quisiste decir ${best}${isF?'()':''}?`);
+    if(kind==='var')throw CE(line,`La variable «${name}» no existe. Créala primero, por ejemplo: int ${name} = 0;`);
+    if(ACTS[name]||SENS[name])need(name,line);
+    throw CE(line,`No conozco la función ${name}(). Mira la lista de funciones de Robi.`);
+  }
+  function chkE(e,sc,top){
+    switch(e.k){
+      case'num':case'bool':return;
+      case'var':
+        if(!scopeHas(sc,e.name)){
+          if(ACTS[e.name]||SENS[e.name]||P.funcs[e.name])throw CE(e.line,`Para usar ${e.name} escribe ${e.name}() con paréntesis.`);
+          unknown(e.name,e.line,'var',sc);
+        }return;
+      case'call':{
+        const nm=e.name;
+        if(ACTS[nm]){need(nm,e.line);
+          if(!top)throw CE(e.line,`${nm}() es una acción, no una condición: escríbela sola en su línea, así: ${nm}();`);
+          if(e.args.length)throw CE(e.line,`${nm}() se escribe con los paréntesis vacíos. Para repetirlo usa varias líneas${allowed.has('for')?' o un for':''}.`);
+          return}
+        if(SENS[nm]){need(nm,e.line);if(e.args.length)throw CE(e.line,`${nm}() se escribe con los paréntesis vacíos.`);return}
+        if(P.funcs[nm]){const f=P.funcs[nm];
+          if(!top)throw CE(e.line,`${nm}() es una función void: no devuelve un valor, así que no se puede usar en una condición o cuenta.`);
+          if(e.args.length!==f.params.length)throw CE(e.line,`${nm}() espera ${f.params.length} valor${f.params.length===1?'':'es'} entre paréntesis y le diste ${e.args.length}.`);
+          e.args.forEach(a=>chkE(a,sc,false));return}
+        if(nm==='main')throw CE(e.line,'No puedes llamar a main() tú mismo.');
+        unknown(nm,e.line,'fn',sc);return}
+      case'un':chkE(e.a,sc,false);return;
+      case'bin':chkE(e.a,sc,false);chkE(e.b,sc,false);return;
+      case'asg':case'inc':
+        if(!scopeHas(sc,e.name)){if(ACTS[e.name]||SENS[e.name])throw CE(e.line,`${e.name} es una función de Robi, no una variable.`);unknown(e.name,e.line,'var',sc)}
+        if(e.k==='asg')chkE(e.e,sc,false);return;
+    }
+  }
+  const NS=par=>({par,v:new Set()});
+  function decl(d,sc){
+    for(const v of d.vars){
+      if(v.init)chkE(v.init,sc,false);
+      if(ACTS[v.name]||SENS[v.name]||P.funcs[v.name])throw CE(v.line,`«${v.name}» ya es el nombre de una función. Usa otro nombre para tu variable.`);
+      if(sc.v.has(v.name))throw CE(v.line,`La variable «${v.name}» ya existe en este bloque. Usa otro nombre (por ejemplo j).`);
+      sc.v.add(v.name);
+    }
+  }
+  function chkS(s,sc,loop){
+    switch(s.k){
+      case'block':{const b=NS(sc);s.body.forEach(x=>chkS(x,b,loop));return}
+      case'empty':return;
+      case'decl':decl(s,sc);return;
+      case'expr':chkE(s.e,sc,true);return;
+      case'if':need('if',s.line);chkE(s.cond,sc,false);chkS(s.then,NS(sc),loop);if(s.else)chkS(s.else,NS(sc),loop);return;
+      case'while':case'do':need('while',s.line);chkE(s.cond,sc,false);chkS(s.body,NS(sc),loop+1);return;
+      case'for':{need('for',s.line);const f=NS(sc);
+        if(s.init){if(s.init.k==='decl')decl(s.init,f);else chkE(s.init.e,f,false)}
+        if(s.cond)chkE(s.cond,f,false);
+        s.upd.forEach(u=>chkE(u,f,false));
+        chkS(s.body,NS(f),loop+1);return}
+      case'ret':if(s.e)chkE(s.e,sc,false);return;
+      case'brk':case'cont':if(!loop)throw CE(s.line,`${s.k==='brk'?'break':'continue'} solo se puede usar dentro de un ciclo for o while.`);return;
+    }
+  }
+  const G=NS(null);
+  P.globals.forEach(d=>decl(d,G));
+  for(const f of Object.values(P.funcs)){const s=NS(G);f.params.forEach(pa=>s.v.add(pa.name));chkS(f.body,s,0)}
+  chkS(P.main.body,NS(G),0);
+}
+function countS(s){
+  switch(s.k){
+    case'block':return s.body.reduce((a,b)=>a+countS(b),0);
+    case'expr':return 1;
+    case'if':return 1+countS(s.then)+(s.else?countS(s.else):0);
+    case'for':case'while':case'do':return 1+countS(s.body);
+    default:return 0;
+  }
+}
+function compile(src,lv){
+  const P=parse(src);analyze(P,lv);
+  const n=countS(P.main.body)+Object.values(P.funcs).reduce((a,f)=>a+countS(f.body),0);
+  return{P,n};
+}
+
+// =====================================================================
+//  Intérprete (generador: cada paso de Robi es un "yield")
+// =====================================================================
+class Scope{constructor(par){this.par=par;this.v=new Map()}get(n){for(let s=this;s;s=s.par)if(s.v.has(n))return s.v.get(n)}}
+const RET={},BRK={},CNT={};
+const truthy=v=>v!==0&&v!==false;
+const num=v=>v===true?1:v===false?0:v;
+const cast=(t,v)=>t==='bool'?truthy(v):Math.trunc(num(v));
+function arith(op,a,b,line){
+  a=num(a);b=num(b);
+  switch(op){
+    case'+':return a+b;case'-':return a-b;case'*':return a*b;
+    case'/':if(b===0)throw RE(line,'No se puede dividir entre 0.');return Math.trunc(a/b);
+    case'%':if(b===0)throw RE(line,'No se puede sacar el residuo de dividir entre 0.');return a%b;
+    case'<':return a<b;case'>':return a>b;case'<=':return a<=b;case'>=':return a>=b;
+    case'==':return a===b;case'!=':return a!==b;
+  }
+}
+function ev(e,sc,ctx){
+  switch(e.k){
+    case'num':case'bool':return e.v;
+    case'var':{const r=sc.get(e.name);if(!r)throw RE(e.line,`La variable «${e.name}» no existe.`);return r.val}
+    case'call':return SENS[e.name].fn(ctx.st);
+    case'un':{const a=ev(e.a,sc,ctx);return e.op==='!'?!truthy(a):e.op==='-'?-num(a):num(a)}
+    case'bin':
+      if(e.op==='&&')return truthy(ev(e.a,sc,ctx))&&truthy(ev(e.b,sc,ctx));
+      if(e.op==='||')return truthy(ev(e.a,sc,ctx))||truthy(ev(e.b,sc,ctx));
+      return arith(e.op,ev(e.a,sc,ctx),ev(e.b,sc,ctx),e.line);
+    case'asg':{const r=sc.get(e.name);let v=ev(e.e,sc,ctx);if(e.op!=='=')v=arith(e.op[0],r.val,v,e.line);r.val=cast(r.type,v);return r.val}
+    case'inc':{const r=sc.get(e.name),old=num(r.val);r.val=cast(r.type,old+(e.op==='++'?1:-1));return e.pre?r.val:old}
+  }
+}
+function declare(d,sc,ctx){for(const v of d.vars)sc.v.set(v.name,{type:d.type,val:cast(d.type,v.init?ev(v.init,sc,ctx):0)})}
+function* ex(s,sc,ctx){
+  const st=ctx.st;if(st.done)return;
+  switch(s.k){
+    case'block':{const b=new Scope(sc);for(const x of s.body){yield* ex(x,b,ctx);if(st.done)return}return}
+    case'empty':return;
+    case'decl':declare(s,sc,ctx);return;
+    case'expr':{const e=s.e;
+      if(e.k==='call'&&ACTS[e.name]){yield{...ACTS[e.name].step,line:s.line,fn:e.name};return}
+      if(e.k==='call'&&ctx.P.funcs[e.name]){yield* callUser(e,sc,ctx);return}
+      ev(e,sc,ctx);return}
+    case'if':{const ok=truthy(ev(s.cond,sc,ctx));yield{a:'check',kw:'if',line:s.line,ok,txt:s.ctext};
+      if(ok)yield* ex(s.then,new Scope(sc),ctx);else if(s.else)yield* ex(s.else,new Scope(sc),ctx);return}
+    case'while':for(;;){
+      const ok=truthy(ev(s.cond,sc,ctx));yield{a:'check',kw:'while',line:s.line,ok,txt:s.ctext};
+      if(!ok)return;
+      try{yield* ex(s.body,new Scope(sc),ctx)}catch(e){if(e===BRK)return;if(e!==CNT)throw e}
+      if(st.done)return}
+    case'do':for(;;){
+      yield{a:'loop',kw:'do',line:s.line};
+      try{yield* ex(s.body,new Scope(sc),ctx)}catch(e){if(e===BRK)return;if(e!==CNT)throw e}
+      if(st.done)return;
+      const ok=truthy(ev(s.cond,sc,ctx));yield{a:'check',kw:'while',line:s.line,ok,txt:s.ctext};
+      if(!ok)return}
+    case'for':{const f=new Scope(sc);
+      if(s.init){if(s.init.k==='decl')declare(s.init,f,ctx);else ev(s.init.e,f,ctx)}
+      for(let k=1;;k++){
+        if(s.cond&&!truthy(ev(s.cond,f,ctx))){yield{a:'check',kw:'for',line:s.line,ok:false,txt:s.ctext};return}
+        yield{a:'loop',kw:'for',line:s.line,i:k};
+        try{yield* ex(s.body,new Scope(f),ctx)}catch(e){if(e===BRK)return;if(e!==CNT)throw e}
+        if(st.done)return;
+        for(const u of s.upd)ev(u,f,ctx);
+      }}
+    case'ret':if(s.e)ev(s.e,sc,ctx);throw RET;
+    case'brk':throw BRK;
+    case'cont':throw CNT;
+  }
+}
+function* callUser(e,sc,ctx){
+  const f=ctx.P.funcs[e.name];
+  if(ctx.depth>=200)throw RE(e.line,`Demasiadas llamadas a ${e.name}() una dentro de otra. ¿Se llama a sí misma sin parar?`);
+  const vals=e.args.map(a=>ev(a,sc,ctx));
+  yield{a:'call',line:e.line,name:e.name};
+  const fs=new Scope(ctx.G);f.params.forEach((pa,i)=>fs.v.set(pa.name,{type:pa.type,val:cast(pa.type,vals[i])}));
+  ctx.depth++;
+  try{yield* ex(f.body,fs,ctx)}catch(x){if(x!==RET)throw x}
+  finally{ctx.depth--}
+}
+function* runProgram(P,st){
+  const G=new Scope(null),ctx={P,st,G,depth:0};
+  P.globals.forEach(d=>declare(d,G,ctx));
+  try{yield* ex(P.main.body,new Scope(G),ctx)}catch(e){if(e!==RET)throw e}
+}
+
+// =====================================================================
+//  Mundo de Robi
+// =====================================================================
+function initState(i){
+  const lv=LEVELS[i],st={r:0,c:0,d:DIRS[lv.dir],rot:DIRS[lv.dir]*90,stars:new Set(),goal:null,done:false,won:false,steps:0};
+  lv.grid.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='S'){st.r=r;st.c=c}if(ch==='G')st.goal=[r,c];if(ch==='*')st.stars.add(r+','+c)}));
+  st.grid=lv.grid;return st;
+}
+function free(st,r,c){return r>=0&&c>=0&&r<st.grid.length&&c<st.grid[0].length&&st.grid[r][c]!=='#'}
+function pathFree(st,dir){const d=(st.d+(dir==='left'?3:dir==='right'?1:0))%4;return free(st,st.r+DR[d],st.c+DC[d])}
+function apply(st,a){
+  st.steps++;
+  if(st.steps>LIMIT){st.done=true;return'limit'}
+  if(a.a==='move'){
+    const nr=st.r+DR[st.d],nc=st.c+DC[st.d];
+    if(!free(st,nr,nc)){st.done=true;return'crash'}
+    st.r=nr;st.c=nc;let evn='move';
+    if(st.stars.delete(nr+','+nc))evn='star';
+    if(st.stars.size===0&&(!st.goal||(st.goal[0]===nr&&st.goal[1]===nc))){st.done=st.won=true;return'win'}
+    return evn;
+  }
+  if(a.a==='turn'){st.d=(st.d+a.d+4)%4;st.rot+=a.d*90;return'turn'}
+  return a.a;
+}
+// Para pruebas: simula sin animación
+function simulateCode(i,src){
+  let C;try{C=compile(src,LEVELS[i])}catch(e){if(e.ce)return{error:e.message,line:e.line};throw e}
+  const st=initState(i);
+  try{for(const a of runProgram(C.P,st)){const r=apply(st,a);if(st.done)return{result:r,n:C.n}}}
+  catch(e){if(e.rt)return{runtime:e.message,line:e.line};throw e}
+  return{result:st.won?'win':'end',n:C.n};
+}
+window.simulateCode=simulateCode;
+
+// =====================================================================
+//  Interfaz
+// =====================================================================
+let L=0,running=false,stop=false,S=null;
+const $=id=>document.getElementById(id);
+const store=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}};
+const saved=store('robi-cpp-progreso','{}'),codes=store('robi-cpp-codigo','{}');
+function persist(){try{localStorage.setItem('robi-cpp-progreso',JSON.stringify(saved));localStorage.setItem('robi-cpp-codigo',JSON.stringify(codes))}catch(e){}}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+// ---------- Tablero ----------
+let CS=64;
+function buildBoard(){
+  const lv=LEVELS[L],rows=lv.grid.length,cols=lv.grid[0].length,b=$('board');
+  const avail=Math.min(480,$('boardWrap').clientWidth||480);
+  CS=Math.max(34,Math.min(64,Math.floor(avail/cols)));
+  b.style.width=cols*CS+'px';b.style.height=rows*CS+'px';b.innerHTML='';
+  lv.grid.forEach((row,r)=>[...row].forEach((ch,c)=>{
+    const d=document.createElement('div');d.className='cell '+(ch==='#'?'w':'f');d.id='c'+r+'_'+c;
+    Object.assign(d.style,{left:c*CS+'px',top:r*CS+'px',width:CS+'px',height:CS+'px',fontSize:Math.round(CS*.55)+'px'});
+    let e='';
+    if(ch==='#'){const h=(r*7+c*13)%9;if(h<3)e=DECOR[(r+c)%DECOR.length]}
+    if(ch==='G')e='🏁';if(ch==='*')e='⭐';
+    if(ch==='S')d.style.background='#FFE9D2';
+    if(e)d.innerHTML='<span class="e">'+e+'</span>';
+    b.appendChild(d);
+  }));
+  const rb=document.createElement('div');rb.id='robot';rb.style.width=rb.style.height=CS+'px';
+  rb.innerHTML=robotSVG(CS*.82);b.appendChild(rb);
+  const bm=document.createElement('div');bm.id='boom';bm.textContent='💥';b.appendChild(bm);
+}
+function robotSVG(s){return`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Robi"><polygon points="50,2 60,16 40,16" fill="#F26B0F"/><line x1="50" y1="16" x2="50" y2="24" stroke="#141A2E" stroke-width="4"/><rect x="18" y="24" width="64" height="56" rx="16" fill="#1F6FD6" stroke="#141A2E" stroke-width="4"/><rect x="28" y="36" width="44" height="22" rx="10" fill="#fff"/><circle cx="40" cy="47" r="5" fill="#141A2E"/><circle cx="60" cy="47" r="5" fill="#141A2E"/><path d="M38 66 Q50 74 62 66" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="44" width="10" height="20" rx="4" fill="#F26B0F"/><rect x="82" y="44" width="10" height="20" rx="4" fill="#F26B0F"/><rect x="28" y="80" width="14" height="12" rx="3" fill="#141A2E"/><rect x="58" y="80" width="14" height="12" rx="3" fill="#141A2E"/></svg>`}
+function drawRobot(instant){
+  const rb=$('robot');if(!rb)return;
+  if(instant)rb.style.transition='none';
+  rb.style.left=S.c*CS+'px';rb.style.top=S.r*CS+'px';rb.style.transform='rotate('+S.rot+'deg)';
+  if(instant){rb.offsetHeight;rb.style.transition=''}
+}
+function resetBoard(){
+  stop=true;S=initState(L);
+  document.querySelectorAll('.cell.got').forEach(c=>c.classList.remove('got'));
+  $('boom').style.display='none';drawRobot(true);clearMarks();
+}
+
+// ---------- Editor ----------
+const ta=$('code'),LH=22;
+const HKW=new Set(['for','while','do','if','else','return','break','continue','using','namespace','const']);
+const HTY=new Set(['int','bool','void','char','float','double','string','auto']);
+const sp=(c,t)=>`<span class="t-${c}">${t}</span>`;
+function hl(src){
+  return src.replace(/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(#[^\n]*)|("[^"\n]*"?)|\b(\d+)\b|\b([A-Za-z_]\w*)\b|([<>&])/g,(m,cm,pp,str,n,id,ch)=>{
+    if(cm)return sp('cm',esc(cm));if(pp)return sp('pp',esc(pp));if(str)return sp('str',esc(str));if(n)return sp('num',n);
+    if(id){if(HKW.has(id))return sp('kw',id);if(HTY.has(id))return sp('ty',id);if(id==='true'||id==='false')return sp('num',id);
+      if(ACTS[id])return sp('fn',id);if(SENS[id])return sp('sen',id);return id}
+    return esc(ch);
+  });
+}
+let lintErrLine=0;
+function refresh(){
+  $('pre').innerHTML=hl(ta.value)+'\n ';
+  const n=ta.value.split('\n').length,g=$('gutIn');
+  if(g.children.length!==n){let h='';for(let i=1;i<=n;i++)h+=`<div id="g${i}">${i}</div>`;g.innerHTML=h}
+  if(lintErrLine){const x=$('g'+lintErrLine);if(x)x.classList.add('lerr')}
+  sync();
+}
+function sync(){
+  const x=ta.scrollLeft,y=ta.scrollTop;
+  $('layer').style.transform=`translate(${-x}px,${-y}px)`;
+  $('hlbox').style.transform=`translateY(${-y}px)`;
+  $('gutIn').style.transform=`translateY(${-y}px)`;
+}
+function markLine(line,cls){
+  clearMarks();if(!line)return;
+  const d=document.createElement('div');d.className='hline'+(cls==='err'?' err':'');d.style.top=(12+(line-1)*LH)+'px';
+  $('hlbox').appendChild(d);
+  const g=$('g'+line);if(g)g.classList.add(cls==='err'?'err':'cur');
+  const top=12+(line-1)*LH;
+  if(top<ta.scrollTop+8||top+LH>ta.scrollTop+ta.clientHeight-8){ta.scrollTop=Math.max(0,top-ta.clientHeight/2);sync()}
+}
+function clearMarks(){
+  $('hlbox').innerHTML='';
+  document.querySelectorAll('#gutIn .cur,#gutIn .err').forEach(x=>x.classList.remove('cur','err'));
+}
+function ins(text){
+  ta.focus();
+  let ok=false;try{ok=document.execCommand('insertText',false,text)}catch(e){}
+  if(!ok){ta.setRangeText(text,ta.selectionStart,ta.selectionEnd,'end');onEdit()}
+}
+ta.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();play();return}
+  if(running)return;
+  const v=ta.value,s=ta.selectionStart,ls=v.lastIndexOf('\n',s-1)+1;
+  if(e.key==='Tab'){
+    e.preventDefault();
+    if(e.shiftKey){const m=v.slice(ls).match(/^ {1,4}/);if(m){ta.setSelectionRange(ls,ls+m[0].length);ins('');}}
+    else ins('    ');
+    return;
+  }
+  if(e.key==='Enter'&&!e.shiftKey){
+    e.preventDefault();
+    const ind=v.slice(ls,s).match(/^[ \t]*/)[0],before=v.slice(ls,s).trimEnd(),after=v[ta.selectionEnd];
+    if(before.endsWith('{')){
+      if(after==='}'){ins('\n'+ind+'    \n'+ind);const c=ta.selectionStart-(1+ind.length);ta.setSelectionRange(c,c)}
+      else ins('\n'+ind+'    ');
+    }else ins('\n'+ind);
+    return;
+  }
+  if(e.key==='}'){
+    const pre=v.slice(ls,s);
+    if(pre.length&&/^\s+$/.test(pre)){e.preventDefault();ta.setSelectionRange(ls,s);ins(pre.slice(0,Math.max(0,pre.length-4))+'}')}
+  }
+});
+let lintT;
+function onEdit(){refresh();clearMarks();codes[L]=ta.value;persist();clearTimeout(lintT);lintT=setTimeout(lint,300)}
+ta.addEventListener('input',onEdit);
+ta.addEventListener('scroll',sync);
+
+function lint(){
+  const el=$('lint'),mx=LEVELS[L].max;let txt,cls;
+  lintErrLine=0;
+  try{
+    const{n}=compile(ta.value,LEVELS[L]);
+    $('count').textContent=mx?`${n} / ${mx} instrucciones`:`${n} instrucci${n===1?'ón':'ones'}`;
+    $('count').classList.toggle('over',!!mx&&n>mx);
+    txt=n?'✔ El código se ve bien. ¡Ejecútalo!':'✏️ Escribe tus instrucciones dentro de main().';cls=n?'ok':'';
+  }catch(e){
+    if(!e.ce)throw e;
+    $('count').textContent=mx?`? / ${mx} instrucciones`:'? instrucciones';$('count').classList.remove('over');
+    txt=`⚠ Línea ${e.line}: ${esc(e.message)}`;cls='warn';lintErrLine=e.line;
+  }
+  el.innerHTML=txt;el.className=cls;
+  document.querySelectorAll('#gutIn .lerr').forEach(x=>x.classList.remove('lerr'));
+  if(lintErrLine){const g=$('g'+lintErrLine);if(g)g.classList.add('lerr')}
+}
+
+// ---------- Panel de referencia ----------
+function renderRef(){
+  const lv=LEVELS[L],prev=L?new Set(LEVELS[L-1].api):new Set(),r=$('refList');
+  const item=(k,o,code)=>`<button class="fn${prev.has(k)?'':' new'}" data-k="${k}">${prev.has(k)?'':'<span class="nb">NUEVO</span>'}<code>${hl(code)}</code><span class="d">${o.desc}</span></button>`;
+  let h='';
+  const acts=lv.api.filter(k=>ACTS[k]),ctrl=lv.api.filter(k=>CTRL[k]),sens=lv.api.filter(k=>SENS[k]);
+  if(acts.length)h+='<div class="grp">Acciones</div>'+acts.map(k=>item(k,ACTS[k],ACTS[k].sig)).join('');
+  if(ctrl.length)h+='<div class="grp">Ciclos y decisiones</div>'+ctrl.map(k=>item(k,CTRL[k],CTRL[k].sig)).join('');
+  if(sens.length)h+='<div class="grp">Sensores (true / false)</div>'+sens.map(k=>item(k,SENS[k],SENS[k].sig)).join('');
+  r.innerHTML=h;
+}
+$('refList').addEventListener('click',e=>{
+  const b=e.target.closest('.fn');if(!b||running)return;
+  const k=b.dataset.k;
+  let snip=ACTS[k]?ACTS[k].sig+'|':CTRL[k]?CTRL[k].snip:SENS[k].sig+'|';
+  const v=ta.value;let s=ta.selectionStart;
+  const ls=v.lastIndexOf('\n',s-1)+1,le=v.indexOf('\n',s)===-1?v.length:v.indexOf('\n',s);
+  const line=v.slice(ls,le),ind=line.match(/^[ \t]*/)[0];
+  const inline=!!SENS[k];
+  if(!inline){
+    if(line.trim()&&!line.trim().startsWith('//')){ta.setSelectionRange(le,le);snip='\n'+ind+snip}
+    else if(line.trim().startsWith('//')){ta.setSelectionRange(le,le);snip='\n'+ind+snip}
+    else{ta.setSelectionRange(ls,le);snip=(ind||'    ')+snip}
+    const base=(snip.match(/\n?([ \t]*)/)||['',''])[1]||ind||'    ';
+    snip=snip.split('\n').map((l,i)=>i===0||(i===1&&snip.startsWith('\n'))?l:base+l).join('\n');
+  }
+  const at=snip.indexOf('|');snip=snip.replace('|','');
+  const start=ta.selectionStart;
+  ins(snip);
+  const c=start+at;ta.setSelectionRange(c,c);ta.focus();
+});
+
+// ---------- Ejecutar con animación ----------
+const SPEEDS=[0,750,520,360,220,110];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function say(html,kind){const s=$('status');s.innerHTML=html;s.className=kind||''}
+const cd=t=>`<code>${esc(t)}</code>`;
+function setRunning(v){
+  running=v;ta.readOnly=v;$('clearBtn').disabled=v;$('ref').classList.toggle('locked',v);
+  $('runBtn').textContent=v?'⏹ Detener':'▶ Ejecutar';$('runBtn').className='btn '+(v?'stop':'go');
+}
+async function play(){
+  if(running){stop=true;return}
+  let C;
+  try{C=compile(ta.value,LEVELS[L])}
+  catch(e){if(!e.ce)throw e;resetBoard();markLine(e.line,'err');say(`🐞 Línea ${e.line}: ${esc(e.message)}`,'bad');return}
+  const mx=LEVELS[L].max;
+  if(!C.n){say('Tu programa todavía no tiene instrucciones. Escribe algo como '+cd('avanzar();')+' dentro de main.','bad');return}
+  if(mx&&C.n>mx){say(`Este reto permite máximo ${mx} instrucciones y tienes ${C.n}. ¡Busca un patrón!`,'bad');return}
+  resetBoard();await sleep(60);stop=false;setRunning(true);
+  const st=S;let evn='end',lastLine=null,rerr=null;
+  try{
+    for(const a of runProgram(C.P,st)){
+      if(stop)break;
+      const delay=SPEEDS[+$('speed').value];
+      $('robot').style.setProperty('--dur',Math.round(delay*.85)+'ms');
+      lastLine=a.line;markLine(a.line);evn=apply(st,a);
+      if(evn==='move'||evn==='star'||evn==='win'){drawRobot();if(evn!=='move'){const el=$('c'+st.r+'_'+st.c);setTimeout(()=>el&&el.classList.add('got'),delay*.6)}}
+      if(evn==='turn')drawRobot();
+      if(a.a==='move'&&evn!=='crash')say(cd('avanzar();')+(evn==='star'?' ⭐ ¡Estrella recogida!':' → Robi avanza'));
+      if(a.a==='turn')say(cd(a.fn+'();')+(a.d<0?' ↺ Robi gira a la izquierda':' ↻ Robi gira a la derecha'));
+      if(a.a==='check')say(a.kw==='for'?`🔁 ${cd('for')}: ${cd(a.txt)} ya es falso, el ciclo termina`:`❓ ${cd(a.kw+' ('+a.txt+')')} → ${a.ok?'verdadero ✔':'falso ✘'}`);
+      if(a.a==='loop')say(a.kw==='for'?`🔁 ${cd('for')}: vuelta número ${a.i}`:`🔁 ${cd('do')}: otra vuelta`);
+      if(a.a==='call')say(`📞 Llamando a tu función ${cd(a.name+'()')}`);
+      await sleep(a.a==='loop'||a.a==='call'?delay*.45:a.a==='check'?delay*.7:delay);
+      if(st.done)break;
+    }
+  }catch(e){if(!e.rt)throw e;rerr=e}
+  setRunning(false);
+  if(rerr){markLine(rerr.line,'err');say(`🐞 Error en la línea ${rerr.line}: ${esc(rerr.message)}`,'bad');return}
+  if(stop&&!st.done){clearMarks();say('⏹ Detenido.');return}
+  if(evn==='win'){clearMarks();say('🎉 ¡Lo lograste!','ok');win(C.n);return}
+  if(evn==='crash'){
+    markLine(lastLine,'err');const rb=$('robot');rb.classList.remove('shake');rb.offsetHeight;rb.classList.add('shake');
+    const bm=$('boom');bm.style.display='block';bm.style.left=(st.c+DC[st.d]*.5)*CS+CS*.2+'px';bm.style.top=(st.r+DR[st.d]*.5)*CS+CS*.15+'px';
+    say(`💥 ¡Robi chocó en la línea ${lastLine}! Hay un obstáculo enfrente.`,'bad');return}
+  clearMarks();
+  if(evn==='limit'){say('😵 Robi dio demasiados pasos. ¿Hay un ciclo que nunca termina?','bad');return}
+  say(st.stars.size?`Robi terminó, pero le faltan ${st.stars.size} estrella${st.stars.size>1?'s':''} ⭐`:'Robi terminó el programa, pero no llegó a la bandera 🏁. ¡Revisa los pasos!','bad');
+}
+function win(c){
+  const best=LEVELS[L].best,stars=c<=best?3:c<=best+2?2:1;
+  saved[L]=Math.max(saved[L]||0,stars);
+  if(L===LEVELS.length-1&&!saved.doneAt)saved.doneAt=Date.now();
+  persist();renderLevels();
+  $('mStars').innerHTML=[0,1,2].map(i=>`<span class="${i<stars?'':'off'}">⭐</span>`).join('');
+  const last=L===LEVELS.length-1;
+  $('mTitle').textContent=last?'¡Completaste todos los retos! 🏆':'¡Reto superado! 🎉';
+  $('mText').textContent=(last?`¡Felicidades, ${player}! Ya puedes ver tu certificado. `:'')+`Usaste ${c} instrucci${c===1?'ón':'ones'}. `+(stars===3?'¡Solución perfecta!':`Se puede resolver con ${best}. ¿Te animas a mejorarlo?`);
+  $('nextBtn').style.display=last?'none':'';
+  $('certBtn').style.display=last?'':'none';
+  $('modal').style.display='flex';confetti();
+}
+function confetti(){
+  const cols=['#F26B0F','#1F6FD6','#1E9E5A','#7A4DD8','#FFD43B'];
+  for(let i=0;i<70;i++){const s=document.createElement('span');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=cols[i%5];s.style.animationDuration=1.6+Math.random()*1.6+'s';s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}
+}
+
+// ---------- Niveles ----------
+const tech01Admin=()=>{try{return localStorage.getItem('tech01-admin')==='1'}catch(e){return false}};
+const unlocked=i=>i===0||adminAll||tech01Admin()||!!saved[i-1];
+addEventListener('storage',e=>{if(e.key==='tech01-admin')renderLevels()});
+const finished=()=>!!saved[LEVELS.length-1];
+function renderLevels(){
+  $('levels').innerHTML=LEVELS.map((lv,i)=>{const u=unlocked(i);
+    return`<button class="lv${i===L?' on':''}${u?'':' lock'}" data-i="${i}" title="${u?esc(lv.name):'Bloqueado: primero supera el reto '+i}">${u?i+1:'🔒'}<small>${'★'.repeat(saved[i]||0)}</small></button>`}).join('');
+  $('certTop').style.display=finished()?'inline-flex':'none';
+  reportProgress();
+}
+function reportProgress(){
+  const passed=LEVELS.filter((_,i)=>!!saved[i]).length;
+  try{if(window.parent!==window)window.parent.postMessage({type:'tech01-robi',game:'cpp',passed,total:LEVELS.length},'*')}catch(e){}
+}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;const i=+b.dataset.i;
+  if(!unlocked(i)){say(`🔒 El reto ${i+1} está bloqueado. Primero supera el reto ${i}.`,'bad');return}
+  loadLevel(i)});
+function setCode(src,cursorLine){
+  ta.value=src;ta.scrollTop=0;ta.scrollLeft=0;refresh();
+  const lines=src.split('\n');let pos=0;
+  const target=cursorLine!=null?cursorLine:lines.findIndex(l=>l.includes('Escribe aquí'))+1;
+  if(target>0&&target<lines.length){for(let i=0;i<target;i++)pos+=lines[i].length+1;pos+=lines[target].length}
+  else pos=src.length;
+  ta.setSelectionRange(pos,pos);
+  lint();
+}
+function loadLevel(i){
+  if(!unlocked(i))return;
+  stop=true;setRunning(false);L=i;
+  const lv=LEVELS[i];
+  $('lvTag').textContent=`Reto ${i+1} de ${LEVELS.length}`+(lv.max?` · máximo ${lv.max} instrucciones`:'');
+  $('lvName').textContent=lv.name;$('lvText').innerHTML=lv.text;
+  $('hintBox').innerHTML=lv.hint;$('hintBox').style.display='none';$('hintBtn').textContent='💡 Ver pista';
+  renderLevels();renderRef();buildBoard();resetBoard();
+  setCode(codes[i]||TEMPLATE,codes[i]?0:null);
+  say('👋 Escribe tu programa y presiona ▶ Ejecutar.');
+}
+$('hintBtn').onclick=()=>{const v=$('hintBox').style.display==='block';$('hintBox').style.display=v?'none':'block';$('hintBtn').textContent=v?'💡 Ver pista':'💡 Ocultar pista'};
+$('runBtn').onclick=play;
+$('resetBtn').onclick=()=>{stop=true;setTimeout(()=>{resetBoard();say('↺ Robi volvió al inicio. Tu código sigue aquí.')},30)};
+$('clearBtn').onclick=()=>{if(running)return;delete codes[L];persist();setCode(TEMPLATE);resetBoard();say('🗑 Volviste al código inicial.')};
+$('nextBtn').onclick=()=>{$('modal').style.display='none';loadLevel(Math.min(L+1,LEVELS.length-1))};
+$('stayBtn').onclick=()=>{$('modal').style.display='none'};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!running){buildBoard();resetBoard()}},200)});
+
+// =====================================================================
+//  Jugador
+// =====================================================================
+function setWho(){$('whoName').textContent=player||'Jugador'}
+function askName(){
+  $('nameInp').value=player;$('nameErr').textContent='';
+  $('nameCancel').style.display=player?'':'none';
+  $('nameModal').style.display='flex';setTimeout(()=>$('nameInp').focus(),50);
+}
+function saveName(){
+  const n=$('nameInp').value.replace(/\s+/g,' ').trim();
+  if(n.length<2){$('nameErr').textContent='Escribe tu nombre (al menos 2 letras).';return}
+  player=n;try{localStorage.setItem('robi-cpp-jugador',n)}catch(e){}
+  setWho();$('nameModal').style.display='none';
+  say(`👋 ¡Hola, ${esc(n)}! Escribe tu programa y presiona ▶ Ejecutar.`);
+}
+$('whoBtn').onclick=askName;
+$('nameOk').onclick=saveName;
+$('nameInp').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
+$('nameCancel').onclick=()=>{$('nameModal').style.display='none'};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('.ov').style.display='none'});
+
+// =====================================================================
+//  Certificado
+// =====================================================================
+function certId(name,t){let h=2166136261;for(const ch of name+'|'+t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return'RB-'+(h>>>0).toString(16).toUpperCase().padStart(8,'0')}
+async function drawCert({name,stars,date,id}){
+  try{await Promise.all(['900 80px Nunito','800 30px Nunito','700 24px Nunito','italic 800 40px Nunito'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1600,H=1131,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const F='Nunito, system-ui, sans-serif';
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const txt=(t,y,font,color,sp)=>{x.font=font;x.fillStyle=color;x.textAlign='center';if('letterSpacing'in x)x.letterSpacing=sp||'0px';x.fillText(t,W/2,y);if('letterSpacing'in x)x.letterSpacing='0px'};
+  // fondo y figuras
+  x.fillStyle='#FFFDF8';x.fillRect(0,0,W,H);
+  const blob=(cx,cy,r,col)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=col;x.fill()};
+  blob(60,60,230,'rgba(242,107,15,.10)');blob(1560,1090,280,'rgba(31,111,214,.09)');
+  blob(1520,90,120,'rgba(122,77,216,.08)');blob(90,1060,140,'rgba(30,158,90,.09)');
+  // marco
+  rr(44,44,W-88,H-88,30);x.lineWidth=6;x.strokeStyle='#141A2E';x.stroke();
+  rr(66,66,W-132,H-132,20);x.lineWidth=2;x.setLineDash([10,8]);x.strokeStyle='#F26B0F';x.stroke();x.setLineDash([]);
+  // franja de colores
+  ['#F26B0F','#1F6FD6','#7A4DD8','#1E9E5A','#0F8B8D'].forEach((col,i)=>{x.fillStyle=col;x.fillRect(W/2-150+i*60,100,60,8)});
+  // textos
+  txt('ROBI · RETOS DE LÓGICA EN C++',170,`800 26px ${F}`,'#F26B0F','6px');
+  txt('Certificado de logro',262,`900 78px ${F}`,'#141A2E');
+  txt('Se otorga con orgullo a',345,`700 30px ${F}`,'#6B7490');
+  let fs=96;x.font=`900 ${fs}px ${F}`;while(x.measureText(name).width>1180&&fs>40){fs-=4;x.font=`900 ${fs}px ${F}`}
+  txt(name,455,`900 ${fs}px ${F}`,'#141A2E');
+  const nw=Math.min(1200,Math.max(520,x.measureText(name).width+80));
+  x.fillStyle='#F26B0F';rr(W/2-nw/2,482,nw,6,3);x.fill();
+  txt('por completar con éxito los 8 retos de programación en C++,',565,`700 32px ${F}`,'#3D4660');
+  txt('guiando a Robi con ciclos, condiciones, sensores y mucha lógica.',610,`700 32px ${F}`,'#3D4660');
+  // estrellas
+  const total=LEVELS.length*3;
+  rr(W/2-200,650,400,64,32);x.fillStyle='#FFF1E6';x.fill();
+  txt(`⭐ ${stars} de ${total} estrellas`,694,`800 32px ${F}`,'#B84E08');
+  // sello con Robi
+  const sx=W/2,sy=850;
+  x.fillStyle='#F26B0F';[[-1],[1]].forEach(([d])=>{x.beginPath();x.moveTo(sx+d*30,sy+60);x.lineTo(sx+d*66,sy+140);x.lineTo(sx+d*40,sy+128);x.lineTo(sx+d*22,sy+152);x.lineTo(sx+d*-5,sy+75);x.closePath();x.fill()});
+  blob(sx,sy,104,'#F26B0F');blob(sx,sy,90,'#FFFFFF');blob(sx,sy,84,'#FFF1E6');
+  x.lineWidth=3;x.strokeStyle='#F26B0F';x.setLineDash([4,6]);x.beginPath();x.arc(sx,sy,96,0,7);x.stroke();x.setLineDash([]);
+  try{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(robotSVG(130));await img.decode();x.drawImage(img,sx-65,sy-68,130,130)}catch(e){}
+  // fecha y firma
+  const line=(cx,label,val,font)=>{x.strokeStyle='#141A2E';x.lineWidth=2;x.beginPath();x.moveTo(cx-190,930);x.lineTo(cx+190,930);x.stroke();
+    x.textAlign='center';x.font=font;x.fillStyle='#141A2E';x.fillText(val,cx,912);x.font=`700 22px ${F}`;x.fillStyle='#6B7490';x.fillText(label,cx,964)};
+  const fecha=new Date(date).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+  line(380,'Fecha',fecha,`800 30px ${F}`);
+  line(1220,'Robi · Instructor robot','Robi 🤖',`italic 800 40px ${F}`);
+  txt(`Código de verificación: ${id}`,1042,`700 20px ${F}`,'#8A93AD','2px');
+  return c.toDataURL('image/png');
+}
+let certName='';
+async function showCert(data){
+  certName=data.name;
+  $('certImg').src=await drawCert(data);
+  $('certModal').style.display='flex';
+}
+function myCert(){
+  if(!finished())return;
+  const stars=LEVELS.reduce((a,_,i)=>a+(saved[i]||0),0),t=saved.doneAt||Date.now();
+  showCert({name:player||'Jugador',stars,date:t,id:certId(player,t)});
+}
+$('certBtn').onclick=()=>{$('modal').style.display='none';myCert()};
+$('certTop').onclick=myCert;
+$('certDl').onclick=()=>{const a=document.createElement('a');a.href=$('certImg').src;
+  a.download='certificado-robi-'+(certName||'jugador').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.png';
+  document.body.appendChild(a);a.click();a.remove()};
+$('certPrint').onclick=()=>window.print();
+
+// =====================================================================
+//  Modo administrador
+//  Ábrelo con Ctrl + Shift + A, o agregando ?admin al final de la URL.
+//  Ojo: el PIN vive en este archivo, así que solo evita curiosos.
+// =====================================================================
+const ADMIN_PIN='robi2026';
+let adminAll=false,adminOk=false;
+function openAdmin(){
+  $('adminLock').hidden=adminOk;$('adminPanel').hidden=!adminOk;
+  $('pinInp').value='';$('pinErr').textContent='';$('admName').value=player;
+  $('adminModal').style.display='flex';setTimeout(()=>(adminOk?$('admName'):$('pinInp')).focus(),50);
+}
+function checkPin(){
+  if($('pinInp').value!==ADMIN_PIN){$('pinErr').textContent='PIN incorrecto.';return}
+  adminOk=true;openAdmin();
+}
+$('pinOk').onclick=checkPin;
+$('pinInp').addEventListener('keydown',e=>{if(e.key==='Enter')checkPin()});
+$('admCert').onclick=()=>{
+  const n=$('admName').value.replace(/\s+/g,' ').trim()||player||'Nombre de prueba',t=Date.now();
+  showCert({name:n,stars:LEVELS.length*3,date:t,id:certId(n,t)});
+};
+$('admUnlock').onclick=()=>{adminAll=true;renderLevels();$('admUnlock').textContent='✔ Todos desbloqueados'};
+let resetArm=false;
+$('admReset').onclick=()=>{
+  if(!resetArm){resetArm=true;$('admReset').textContent='⚠ Toca otra vez para confirmar';setTimeout(()=>{resetArm=false;$('admReset').textContent='🗑 Borrar progreso y nombre'},3000);return}
+  for(const k in saved)delete saved[k];for(const k in codes)delete codes[k];persist();
+  try{localStorage.removeItem('robi-cpp-jugador')}catch(e){}
+  player='';adminAll=false;resetArm=false;$('admReset').textContent='🗑 Borrar progreso y nombre';
+  $('adminModal').style.display='none';setWho();loadLevel(0);askName();
+};
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();openAdmin()}
+  if(e.key==='Escape'){['certModal','adminModal'].forEach(id=>$(id).style.display='none')}
+});
+
+// ---------- inicio ----------
+let player=(()=>{try{return localStorage.getItem('robi-cpp-jugador')||''}catch(e){return''}})();
+setWho();
+{let start=0;while(start<LEVELS.length-1&&saved[start]&&unlocked(start+1))start++;loadLevel(start)}
+if(!player)askName();
+if(/[?&#]admin\b/.test(location.search+location.hash))openAdmin();
+</script>
+</body>
+</html>
