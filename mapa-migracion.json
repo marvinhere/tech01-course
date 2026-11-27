@@ -1,0 +1,135 @@
+{
+  "paginas": [
+    {
+      "original": "g711b1ee4c8400205f45697ac21d3cca0/actividad-2.html",
+      "pagina": "actividad-2.html",
+      "identificador": "g711b1ee4c8400205f45697ac21d3cca0"
+    },
+    {
+      "original": "g9436c2e75a38dac585c510a6cb41c442/actividad-1.html",
+      "pagina": "actividad-1.html",
+      "identificador": "g9436c2e75a38dac585c510a6cb41c442"
+    },
+    {
+      "original": "gb27b4defc8164f67b393d69129becd93/proyecto-final.html",
+      "pagina": "proyecto-final.html",
+      "identificador": "gb27b4defc8164f67b393d69129becd93"
+    },
+    {
+      "original": "g2d873b2a3a11c56f35eb47b31d2304f7/actividad-3.html",
+      "pagina": "actividad-3.html",
+      "identificador": "g2d873b2a3a11c56f35eb47b31d2304f7"
+    },
+    {
+      "original": "wiki_content/arduino.html",
+      "pagina": "arduino.html",
+      "identificador": "g2574084115a26d78818ee1d853437d38"
+    },
+    {
+      "original": "wiki_content/leccion-binary-systems.html",
+      "pagina": "leccion-binary-systems.html",
+      "identificador": "g1512236d887b6fe7a5b1b7d9d5c17669"
+    },
+    {
+      "original": "wiki_content/binary-systems-and-computational-thinking.html",
+      "pagina": "binary-systems-and-computational-thinking.html",
+      "identificador": "g8c30c561a993c375378d65cd4c65c582"
+    },
+    {
+      "original": "wiki_content/felicidades.html",
+      "pagina": "felicidades.html",
+      "identificador": "gdab4c5b3deb4f76bf9b64825d94b5c87"
+    },
+    {
+      "original": "wiki_content/actividad.html",
+      "pagina": "actividad.html",
+      "identificador": "gd549795a9d453cdc8041cbb2cacf4c5e"
+    },
+    {
+      "original": "wiki_content/leccion-computational-thinking.html",
+      "pagina": "leccion-computational-thinking.html",
+      "identificador": "g29d780a05e4bd46458fdd532f912d357"
+    },
+    {
+      "original": "wiki_content/leccion-c++.html",
+      "pagina": "leccion-c.html",
+      "identificador": "g992c80a20b1f9baf8f7365e628f62ddb"
+    },
+    {
+      "original": "wiki_content/leccion-physical-computing.html",
+      "pagina": "leccion-physical-computing.html",
+      "identificador": "g7d2dab431bb721e93d3fd61b97b00ccf"
+    },
+    {
+      "original": "wiki_content/inicio-de-curso-pagina-principal-informatica.html",
+      "pagina": "inicio-de-curso-pagina-principal-informatica.html",
+      "identificador": "g02b18da3ab2c1d343f99f8727619b033"
+    },
+    {
+      "original": "wiki_content/leccion-ia.html",
+      "pagina": "leccion-ia.html",
+      "identificador": "g9aca32b5ac9ff546e91268cba4ee73b8"
+    },
+    {
+      "original": "wiki_content/preparacion-del-entorno-de-trabajo-para-este-modulo.html",
+      "pagina": "preparacion-del-entorno-de-trabajo-para-este-modulo.html",
+      "identificador": "g05255626e4fccd3655b490778a995167"
+    },
+    {
+      "original": "wiki_content/physical-computing.html",
+      "pagina": "physical-computing.html",
+      "identificador": "g76f5b38eab303823a9325d632c4f3ce6"
+    },
+    {
+      "original": "wiki_content/c++.html",
+      "pagina": "c.html",
+      "identificador": "ga810b837fc77acddac75ea3fc1e3d98b"
+    }
+  ],
+  "examen": {
+    "preguntas": 5,
+    "puntos": 10.0
+  },
+  "recursos": [
+    {
+      "name": "Copia de Plantillas título bienvenida ING.png",
+      "url": "recursos/02-copia-de-plantillas-titulo-bienvenida-ing.png",
+      "size": 648456
+    },
+    {
+      "name": "Tech01 Binary & Computational Thinking.mp4",
+      "url": "recursos/03-tech01-binary-computational-thinking.mp4",
+      "size": 82347815
+    },
+    {
+      "name": "Captura de pantalla 2026-11-16 a la(s) 12.32.22 p. m..png",
+      "url": "recursos/05-captura-de-pantalla-2026-11-16-a-la-s-12-32-22-p-m.png",
+      "size": 167765
+    },
+    {
+      "name": "Jack-ia-4-3.webp",
+      "url": "recursos/06-jack-ia-4-3.webp",
+      "size": 82076
+    },
+    {
+      "name": "Parte 1 Binary y Computational Thinking.mp4",
+      "url": "recursos/07-parte-1-binary-y-computational-thinking.mp4",
+      "size": 45814431
+    },
+    {
+      "name": "Parte 2 Binary & Computational Thinking.mp4",
+      "url": "recursos/08-parte-2-binary-computational-thinking.mp4",
+      "size": 53575003
+    },
+    {
+      "name": "image-1.png",
+      "url": "recursos/09-image-1.png",
+      "size": 366554
+    },
+    {
+      "name": "image.png",
+      "url": "recursos/10-image.png",
+      "size": 280373
+    }
+  ]
+}

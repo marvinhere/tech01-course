@@ -1,0 +1,131 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17b53c"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="TECH01: curso de algoritmos, programación, inteligencia artificial y robótica. Universidad del Valle de Guatemala, Campus Altiplano."><title>Actividad 3 · TECH01</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-data.js"></script><script defer src="assets/app.js"></script><script defer src="assets/videos.js"></script></head><body class="course-page" data-page="g2d873b2a3a11c56f35eb47b31d2304f7"><a class="skip" href="#main">Saltar al contenido</a><header><a class="brand" href="index.html"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="course-badge">TECH01<span>_</span></span></a><nav aria-label="Principal"><a class="toplink " href="index.html">Inicio</a><a class="toplink " href="contenido.html">Contenido</a><a class="toplink " href="recursos.html">Recursos y plantillas</a></nav><button class="search-trigger" id="openSearch">⌕ <span>Buscar en el curso</span><kbd>/</kbd></button><button class="mobile-menu" id="menuToggle" aria-label="Mostrar navegación" aria-expanded="false">☰</button></header><div class="layout"><aside id="sidebar"><a class="module-link " href="bienvenida.html"><span class="modnum">↗</span><span><small>INTRODUCCIÓN</small>Bienvenida</span><span class="side-check" data-module="0"></span></a><a class="module-link " href="semana-1.html"><span class="modnum">01</span><span><small>SEMANA 1</small>Sistemas binarios</span><span class="side-check" data-module="1"></span></a><a class="module-link " href="semana-2.html"><span class="modnum">02</span><span><small>SEMANA 2</small>Pensamiento computacional</span><span class="side-check" data-module="2"></span></a><a class="module-link " href="semana-3.html"><span class="modnum">03</span><span><small>SEMANA 3</small>Programación en C++</span><span class="side-check" data-module="3"></span></a><a class="module-link active" href="semana-4.html"><span class="modnum">04</span><span><small>SEMANA 4</small>Computación física</span><span class="side-check" data-module="4"></span></a><a class="module-link " href="semana-5.html"><span class="modnum">05</span><span><small>SEMANA 5</small>Inteligencia artificial</span><span class="side-check" data-module="5"></span></a><a class="module-link ending" href="felicidades.html"><span class="modnum">✦</span><span>Cierre del curso</span></a><div class="progress-box"><div><b>Tu avance</b><span id="progressLabel">0 %</span></div><progress id="courseProgress" max="100" value="0"></progress><small id="progressCount"></small><p>Se guarda en este navegador.</p><button class="text-button" id="exportProgress">Descargar mi avance ↓</button></div><div class="campus institutional-campus"><svg class="engineering-logo" role="img" aria-label="UVG, Facultad de Ingeniería" viewBox="45 55 611 216"><image href="assets/logo-ingenieria.png" width="721" height="344"/></svg></div></aside><main id="main"><div class="breadcrumb"><a href="index.html">TECH01</a><span>/</span>Actividad 3</div><div class="lesson-heading"><div><h1>Actividad 3</h1></div><button class="button outline" onclick="window.print()">Imprimir / PDF</button></div><div class="note"><b>Evidencias de aprendizaje.</b> Este sitio es de consulta y práctica. Guarda tus capturas, certificados o archivos y compártelos por el canal que indique tu docente. Aquí no se reciben entregas ni se envían calificaciones.</div><article class="course-content">
+<div style="max-width: 1000px; margin: 0 auto; font-family: Arial,Helvetica,sans-serif; color: #263238; line-height: 1.7;">
+<div style="background-color: #03893d; padding: 45px 25px; text-align: center; border-radius: 14px; margin-bottom: 28px;">
+<p style="color: #d8f5e3; font-size: 14px; margin: 0 0 12px;">UNIVERSIDAD DEL VALLE DE GUATEMALA | CAMPUS ALTIPLANO</p>
+<h1 style="color: #ffffff; font-size: 34px; margin: 0 0 10px;">Simulador guiado: Contador binario con Arduino UNO</h1>
+<h2 style="color: #ffffff; font-size: 21px; margin: 0;">Laboratorio virtual: ¡Contemos con luces!</h2>
+<p style="color: #e0f5e8; font-size: 15px; margin: 18px 0 0;">Construye · Programa · Simula · Aprende</p>
+</div>
+<div style="padding: 20px 20px 25px;">
+<h2 style="color: #03893d; font-size: 25px; margin: 0 0 15px; text-align: center;">¡Bienvenidos al laboratorio de computación física!</h2>
+<p style="font-size: 16px; text-align: justify; margin: 0 0 15px;">En esta actividad realizaremos un laboratorio virtual interactivo utilizando <strong>Arduino UNO</strong>, donde aprenderemos a representar números binarios mediante luces LED.</p>
+<p style="font-size: 16px; text-align: justify; margin: 0 0 15px;">Nuestra misión será <strong>construir un circuito electrónico, programar un microcontrolador y comprobar su funcionamiento</strong> mediante un simulador que reproduce el comportamiento de los componentes.</p>
+<p style="font-size: 16px; text-align: justify; margin: 0;">No necesitas un kit físico de Arduino ni instalar programas adicionales. Realizaremos la práctica directamente desde el navegador, siguiendo una guía interactiva paso a paso.</p>
+</div>
+<div style="background-color: #e8f5ec; border-radius: 12px; padding: 22px; margin-bottom: 25px;">
+<h3 style="color: #03893d; font-size: 21px; margin: 0 0 15px;">Información de la actividad</h3>
+<p style="margin: 0 0 8px;"><strong>Herramienta:</strong> simulador virtual de Arduino UNO.</p>
+<p style="margin: 0;"><strong>Requisitos:</strong> computadora o tableta con navegador moderno.</p>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 12px; padding: 25px; margin-bottom: 25px;">
+<h2 style="color: #03893d; font-size: 23px; margin: 0 0 15px;">¿Qué aprenderemos?</h2>
+<ul style="padding-left: 25px; margin: 0;">
+<li>Interpretar números binarios de <strong>4 bits</strong>, desde 0000 hasta 1111, equivalentes a los números decimales del 0 al 15.</li>
+<li>Conectar correctamente LEDs, resistencias de 220 Ω y otros componentes electrónicos.</li>
+<li>Reconocer la polaridad de los LEDs y comprender la importancia de las resistencias.</li>
+<li>Programar Arduino utilizando <code>setup()</code>, <code>loop()</code>, ciclos <code>for</code> y <code>digitalWrite()</code>.</li>
+<li>Comprender cómo un programa transforma números en combinaciones de luces encendidas y apagadas.</li>
+</ul>
+</div>
+<div style="background-color: #ffffff; border-radius: 12px; padding: 25px; margin-bottom: 25px; border: 1px solid #d4eadb;">
+<h2 style="color: #03893d; font-size: 23px; margin: 0 0 18px;">¿Cómo funciona el simulador?</h2>
+<div style="background-color: #f1f8f4; border-radius: 10px; padding: 18px; margin-bottom: 12px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong style="color: #03893d;">Área de trabajo.</strong> Encontrarás un Arduino UNO y componentes electrónicos que podrás colocar, arrastrar y conectar mediante cables para construir tu circuito.</p>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 10px; padding: 18px; margin-bottom: 12px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong style="color: #03893d;">Editor de código.</strong> Podrás escribir y ejecutar instrucciones de Arduino. Si cometes errores, el simulador mostrará mensajes y pistas para ayudarte a corregirlos.</p>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 10px; padding: 18px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong style="color: #03893d;">Simulación interactiva.</strong> Observarás cómo se encienden y apagan los LEDs según el programa. También podrás controlar la velocidad y visualizar los números en binario y decimal.</p>
+</div>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 12px; padding: 25px; margin-bottom: 25px;">
+<h2 style="color: #03893d; font-size: 24px; margin: 0 0 15px;">Instrucciones: completa las 8 etapas</h2>
+<p style="margin: 0 0 18px;">El laboratorio está organizado en <strong>8 etapas guiadas</strong>. Sigue las instrucciones que aparecen en el simulador y completa cada etapa antes de avanzar.</p>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>01. Descubre</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Explora cómo funcionan los bits y resuelve los mini desafíos del sistema binario.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>02. Materiales</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Identifica y coloca los componentes electrónicos necesarios para construir el circuito.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>03. Construye</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Arma el circuito siguiendo las 8 instrucciones cortas. Utiliza los indicadores naranjas para identificar dónde realizar cada conexión.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>04. Prueba</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Comprueba que cada LED funcione correctamente y verifica las conexiones del circuito.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>05. Contador</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Programa el contador binario del 0 al 15 y registra los números observados.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>06. Demuestra</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Completa la tabla binaria y responde las preguntas de reflexión. El simulador verificará automáticamente tus respuestas.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; margin-bottom: 10px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>07. Reto opcional</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Amplía el circuito agregando un pulsador para controlar el contador.</p>
+</div>
+<div style="background-color: #ffffff; border-radius: 10px; padding: 17px; border-left: 4px solid #03893d;">
+<p style="margin: 0;"><strong>08. Entrega</strong></p>
+<p style="margin: 5px 0 0; color: #64748b;">Revisa tu puntuación estimada y descarga el informe generado por el simulador.</p>
+</div>
+</div>
+<div style="background-color: #e8f5ec; border-left: 5px solid #03893d; border-radius: 10px; padding: 25px; margin-bottom: 25px;">
+<h3 style="color: #03893d; font-size: 21px; margin: 0 0 12px;">Recomendaciones importantes</h3>
+<ul style="padding-left: 25px; margin: 0;">
+<li>Lee cuidadosamente las instrucciones de cada etapa.</li>
+<li>Presta atención a la polaridad de los LEDs y utiliza las resistencias correspondientes.</li>
+<li>Si el simulador detecta una conexión incorrecta, revisa las indicaciones y corrige el circuito.</li>
+<li>Utiliza las pistas y ejemplos disponibles cuando necesites ayuda.</li>
+<li>Comprueba que el contador represente correctamente los números del 0 al 15.</li>
+<li>Completa las preguntas de reflexión antes de generar el informe.</li>
+</ul>
+<p style="margin: 15px 0 0;"><strong>Nota:</strong> el simulador guarda automáticamente tu avance en el navegador. Se recomienda continuar utilizando el mismo dispositivo y navegador durante la actividad.</p>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 12px; padding: 25px; margin-bottom: 25px; border: 1px solid #d4eadb;">
+<h2 style="color: #03893d; font-size: 23px; margin: 0 0 15px;">Producto final de la actividad</h2>
+<p style="margin: 0 0 15px;">Al finalizar el laboratorio, el simulador permitirá generar un <strong>informe de la práctica</strong> que incluirá:</p>
+<ul style="padding-left: 25px; margin: 0 0 15px;">
+<li>Imagen del circuito construido.</li>
+<li>Código utilizado para programar Arduino.</li>
+<li>Tabla de números binarios.</li>
+<li>Respuestas a las preguntas de reflexión.</li>
+</ul>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 12px; padding: 25px; margin-bottom: 25px; border: 1px solid #d4eadb;">
+<h2 style="color: #03893d; font-size: 23px; margin: 0 0 15px;">Evidencia y entrega de la actividad</h2>
+<p style="margin: 0 0 15px;">Al finalizar el laboratorio virtual, deberás demostrar que completaste correctamente la práctica y que tu circuito funciona.</p>
+<ol style="padding-left: 25px; margin: 0 0 15px;">
+<li>Completa todas las etapas obligatorias del simulador.</li>
+<li>Verifica que el circuito esté correctamente conectado y que el contador binario funcione del 0 al 15.</li>
+<li>Toma <strong>capturas de pantalla</strong> donde se observe el circuito terminado, los LEDs funcionando y las etapas completadas.</li>
+<li>Asegúrate de que las capturas sean claras y permitan comprobar el funcionamiento de la simulación.</li>
+<li>Conserva tus evidencias y consulta con tu docente el canal de entrega.</li>
+<li>Guarda tu evidencia y compártela por el canal que indique tu docente.</li>
+<li>Guarda tu evidencia y compártela por el canal que indique tu docente.</li>
+</ol>
+<div style="background-color: #e8f5ec; border-left: 5px solid #03893d; border-radius: 10px; padding: 18px;">
+<p style="margin: 0;"><strong>Importante:</strong> no basta con ingresar al simulador o construir parcialmente el circuito. Debes completar la práctica, comprobar que el contador binario funciona correctamente y compartir las capturas por el canal que indique tu docente.</p>
+</div>
+</div>
+<div style="background-color: #e8f5ec; border-radius: 12px; padding: 35px 20px; text-align: center; margin-bottom: 25px; border: 1px solid #d4eadb;">
+<h2 style="color: #03893d; font-size: 26px; margin: 0 0 12px;">¡Es momento de construir y programar!</h2>
+<p style="font-size: 16px; margin: 0 0 15px;">Ahora que conoces las instrucciones, ingresa al laboratorio virtual y comienza a construir tu contador binario con Arduino UNO.</p>
+<p style="font-size: 16px; margin: 0 0 25px;">Completa las etapas, comprueba el funcionamiento de tu circuito y recuerda tomar las capturas de pantalla para entregarlas en el canal de entrega indicado por tu docente.</p>
+<a style="display: inline-block; background-color: #03893d; color: #ffffff; padding: 17px 40px; border-radius: 10px; text-decoration: none; font-size: 18px;" href="https://marvinhere.github.io/arduino-lab-beta/" target="_blank"> Iniciar laboratorio virtual → </a>
+<p style="color: #64748b; font-size: 14px; margin: 18px 0 0;">El simulador se abrirá en una nueva pestaña. No necesitas instalar Arduino IDE ni disponer de componentes físicos.</p>
+</div>
+<div style="background-color: #f1f8f4; border-radius: 12px; padding: 30px 20px; text-align: center; border: 1px solid #d4eadb;">
+<h2 style="color: #03893d; font-size: 23px; margin: 0 0 12px;">¿Terminaste el laboratorio?</h2>
+<p style="color: #475569; font-size: 16px; margin: 0 0 25px;">Asegúrate de completar las etapas correspondientes, comprobar que tu circuito funciona y guardar las capturas de pantalla antes de continuar.</p>
+<a style="display: inline-block; background-color: #03893d; color: #ffffff; padding: 15px 45px; border-radius: 8px; text-decoration: none; font-size: 17px;" href="leccion-ia.html"> Siguiente → </a></div>
+<div style="text-align: center; padding: 30px 15px 15px;">
+<p style="color: #03893d; font-size: 14px; margin: 0;">Physical Computing | Universidad del Valle de Guatemala | Campus Altiplano</p>
+</div>
+</div>
+</article><div class="completion"><div><b>Un paso más en tu recorrido.</b><p>Marca esta página cuando hayas terminado de revisarla.</p></div><button class="button complete-button" data-id="g2d873b2a3a11c56f35eb47b31d2304f7" aria-pressed="false">Marcar como completado ✓</button></div><nav class="page-navigation" aria-label="Entre lecciones"><a class="button outline" href="arduino.html">← Anterior</a><a class="button" href="leccion-ia.html">Siguiente →</a></nav><footer><div class="footer-identities"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="identity-divider" aria-hidden="true"></span><svg class="engineering-logo" role="img" aria-label="UVG, Facultad de Ingeniería" viewBox="45 55 611 216"><image href="assets/logo-ingenieria.png" width="721" height="344"/></svg></div></footer></main></div><dialog id="searchDialog"><div class="search-head"><label for="searchInput">Buscar en el curso</label><button id="closeSearch" aria-label="Cerrar búsqueda">✕</button></div><input id="searchInput" type="search" placeholder="Prueba con Arduino, binario o prompts…"><div id="searchResults" aria-live="polite"></div></dialog></body></html>

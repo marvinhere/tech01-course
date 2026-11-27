@@ -1,0 +1,400 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17b53c"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="TECH01: curso de algoritmos, programación, inteligencia artificial y robótica. Universidad del Valle de Guatemala, Campus Altiplano."><title>Lección IA · TECH01</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/search-data.js"></script><script defer src="assets/app.js"></script><script defer src="assets/videos.js"></script></head><body class="course-page" data-page="g9aca32b5ac9ff546e91268cba4ee73b8"><a class="skip" href="#main">Saltar al contenido</a><header><a class="brand" href="index.html"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="course-badge">TECH01<span>_</span></span></a><nav aria-label="Principal"><a class="toplink " href="index.html">Inicio</a><a class="toplink " href="contenido.html">Contenido</a><a class="toplink " href="recursos.html">Recursos y plantillas</a></nav><button class="search-trigger" id="openSearch">⌕ <span>Buscar en el curso</span><kbd>/</kbd></button><button class="mobile-menu" id="menuToggle" aria-label="Mostrar navegación" aria-expanded="false">☰</button></header><div class="layout"><aside id="sidebar"><a class="module-link " href="bienvenida.html"><span class="modnum">↗</span><span><small>INTRODUCCIÓN</small>Bienvenida</span><span class="side-check" data-module="0"></span></a><a class="module-link " href="semana-1.html"><span class="modnum">01</span><span><small>SEMANA 1</small>Sistemas binarios</span><span class="side-check" data-module="1"></span></a><a class="module-link " href="semana-2.html"><span class="modnum">02</span><span><small>SEMANA 2</small>Pensamiento computacional</span><span class="side-check" data-module="2"></span></a><a class="module-link " href="semana-3.html"><span class="modnum">03</span><span><small>SEMANA 3</small>Programación en C++</span><span class="side-check" data-module="3"></span></a><a class="module-link " href="semana-4.html"><span class="modnum">04</span><span><small>SEMANA 4</small>Computación física</span><span class="side-check" data-module="4"></span></a><a class="module-link active" href="semana-5.html"><span class="modnum">05</span><span><small>SEMANA 5</small>Inteligencia artificial</span><span class="side-check" data-module="5"></span></a><a class="module-link ending" href="felicidades.html"><span class="modnum">✦</span><span>Cierre del curso</span></a><div class="progress-box"><div><b>Tu avance</b><span id="progressLabel">0 %</span></div><progress id="courseProgress" max="100" value="0"></progress><small id="progressCount"></small><p>Se guarda en este navegador.</p><button class="text-button" id="exportProgress">Descargar mi avance ↓</button></div><div class="campus institutional-campus"><svg class="engineering-logo" role="img" aria-label="UVG, Facultad de Ingeniería" viewBox="45 55 611 216"><image href="assets/logo-ingenieria.png" width="721" height="344"/></svg></div></aside><main id="main"><div class="breadcrumb"><a href="index.html">TECH01</a><span>/</span>Lección IA</div><div class="lesson-heading"><div><h1>Lección IA</h1></div><button class="button outline" onclick="window.print()">Imprimir / PDF</button></div><article class="course-content">
+<div style="max-width: 1000px; margin: 0 auto; font-family: Arial,Helvetica,sans-serif; color: #263238; line-height: 1.6;">
+<div style="background: #03893d; color: #ffffff; border-radius: 14px; padding: 36px 28px; text-align: center; margin-bottom: 20px;">
+<p style="margin: 0 0 8px; font-size: 14px;">Universidad del Valle de Guatemala | Campus Altiplano</p>
+<h2 style="margin: 0 0 10px; font-size: 30px; color: #ffffff;">¿Qué es la Inteligencia Artificial?</h2>
+<p style="margin: 0; font-size: 17px;">Cómo las máquinas aprenden de los datos, y cómo funcionan ChatGPT, Claude y otros asistentes</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; background: #f1f8f4; border-radius: 14px; padding: 20px 24px; margin-bottom: 28px;"><img src="recursos/06-jack-ia-4-3.webp" alt="Jack-ia-4-3.webp" width="147" height="159" loading="lazy">
+<div style="flex: 1 1 300px; position: relative; background: #ffffff; border-radius: 14px; padding: 18px 20px; border: 2px solid #03893d;">
+<p style="margin: 0 0 8px; font-size: 18px; color: #03893d;">¡Hola! Te acompañaré en este recorrido por la IA.</p>
+<p style="margin: 0;">Esta página es <strong>interactiva</strong>: haz clic en los botones verdes y en las opciones para descubrir respuestas, avanzar en las simulaciones y comprobar lo que sabes.</p>
+</div>
+</div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">PARA EMPEZAR</p>
+<h3 style="color: #03893d; margin: 0 0 12px;">¿Cuál de estas usa Inteligencia Artificial? Elige una opción.</h3>
+<details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">A) Una calculadora sumando 2 + 2</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">No es IA.</strong> La calculadora sigue reglas fijas que alguien programó; no aprende nada.</p>
+</div>
+</details><details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">B) ChatGPT respondiendo una pregunta</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto!</strong> ChatGPT aprendió a escribir analizando enormes cantidades de texto.</p>
+</div>
+</details><details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">C) Un interruptor de luz</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">No es IA.</strong> Solo abre o cierra un circuito.</p>
+</div>
+</details><details class="uvg-opt">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">D) Las recomendaciones de YouTube o Spotify</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto también!</strong> Aprenden de lo que ves o escuchas para predecir qué te gustará.</p>
+</div>
+</details></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 24px; margin-bottom: 24px; border: 1px solid #e8f5ec;">
+<h3 style="color: #03893d; margin-top: 0;">1. La idea principal</h3>
+<p style="margin: 0 0 12px;">La <strong>Inteligencia Artificial (IA)</strong> es el área de la computación que crea programas capaces de realizar tareas que normalmente requieren inteligencia humana: reconocer imágenes, entender y escribir textos, recomendar contenido o tomar decisiones.</p>
+<p style="margin: 0;">Piensa en cómo aprendiste a reconocer un perro: nadie te dio una lista de reglas; viste muchos perros y tu cerebro encontró los patrones. La IA moderna hace algo parecido: <strong>aprende a partir de muchos ejemplos (datos)</strong>.</p>
+</div>
+<h3 style="color: #03893d; margin: 0 0 6px;">2. Diagrama: ¿cómo aprende una IA?</h3>
+<p style="margin: 0 0 16px; color: #64748b;">Haz clic en cada paso para ver el ejemplo de un asistente como ChatGPT o Claude.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 10px; margin-bottom: 28px;"><details class="uvg-sim" style="flex: 1 1 170px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">Paso 1 · Datos</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Se reúnen enormes cantidades de texto: libros, artículos, páginas web y código.</p>
+</div>
+</details>
+<div style="align-self: center; font-size: 26px; color: #03893d;" aria-hidden="true">→</div>
+<details class="uvg-sim" style="flex: 1 1 170px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">Paso 2 · Entrenamiento</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">El modelo practica adivinando la siguiente palabra de millones de frases y corrige sus errores cada vez.</p>
+</div>
+</details>
+<div style="align-self: center; font-size: 26px; color: #03893d;" aria-hidden="true">→</div>
+<details class="uvg-sim" style="flex: 1 1 170px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">Paso 3 · Modelo</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Queda una red neuronal gigante con miles de millones de «pesos» ajustados: lo que aprendió.</p>
+</div>
+</details>
+<div style="align-self: center; font-size: 26px; color: #03893d;" aria-hidden="true">→</div>
+<details class="uvg-sim" style="flex: 1 1 170px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">Paso 4 · Predicción</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Tú escribes una pregunta y el modelo genera la respuesta palabra por palabra.</p>
+</div>
+</details></div>
+<h3 style="color: #03893d; margin: 0 0 6px;">3. Programación tradicional vs. Inteligencia Artificial</h3>
+<p style="margin: 0 0 16px; color: #64748b;">La gran diferencia está en <strong>quién escribe las reglas</strong>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px;">
+<div style="flex: 1 1 300px; background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e8f5ec;">
+<p style="margin: 0 0 12px;">Programación tradicional</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><span style="background: #f1f8f4; border-radius: 8px; padding: 8px 12px;">Reglas</span> <span style="color: #03893d;">+</span> <span style="background: #f1f8f4; border-radius: 8px; padding: 8px 12px;">Datos</span> <span style="color: #03893d;">→</span> <span style="background: #03893d; color: #ffffff; border-radius: 8px; padding: 8px 12px;">Respuestas</span></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #64748b;">El programador escribe cada regla: «si la temperatura es mayor a 30 °C, encender el ventilador».</p>
+</div>
+<div style="flex: 1 1 300px; background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e8f5ec;">
+<p style="margin: 0 0 12px;">Inteligencia Artificial</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><span style="background: #f1f8f4; border-radius: 8px; padding: 8px 12px;">Datos</span> <span style="color: #03893d;">+</span> <span style="background: #f1f8f4; border-radius: 8px; padding: 8px 12px;">Respuestas</span> <span style="color: #03893d;">→</span> <span style="background: #03893d; color: #ffffff; border-radius: 8px; padding: 8px 12px;">Reglas</span></div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #64748b;">Le damos ejemplos con sus respuestas correctas y la máquina descubre las reglas por sí misma.</p>
+</div>
+</div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">SIMULACIÓN 1</p>
+<h3 style="color: #03893d; margin: 0 0 10px;">Entrena a la IA: ¿manzana o naranja?</h3>
+<p style="margin: 0 0 14px;">Estos son los <strong>datos de entrenamiento</strong>. Cada fruta tiene dos características y su respuesta correcta (etiqueta).</p>
+<div style="overflow-x: auto; margin-bottom: 16px;">
+<table style="width: 100%; border-collapse: collapse; background: #ffffff;">
+<thead>
+<tr style="background: #03893d; color: #ffffff;">
+<th style="padding: 10px; text-align: left;">Fruta</th>
+<th style="padding: 10px; text-align: left;">Peso</th>
+<th style="padding: 10px; text-align: left;">Cáscara</th>
+<th style="padding: 10px; text-align: left;">Etiqueta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">A</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">140 g</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Lisa</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Manzana</td>
+</tr>
+<tr>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">B</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">130 g</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Lisa</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Manzana</td>
+</tr>
+<tr>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">C</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">160 g</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Rugosa</td>
+<td style="padding: 10px; border-bottom: 1px solid #e8f5ec;">Naranja</td>
+</tr>
+<tr>
+<td style="padding: 10px;">D</td>
+<td style="padding: 10px;">170 g</td>
+<td style="padding: 10px;">Rugosa</td>
+<td style="padding: 10px;">Naranja</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0 0 12px;">Llega una <strong>fruta nueva</strong>: pesa <strong>155 g</strong> y su cáscara es <strong>rugosa</strong>. Tú eres la IA: <strong>¿qué predices?</strong></p>
+<details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">Es una manzana</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">Revisa los datos.</strong> Todas las manzanas del entrenamiento tienen cáscara lisa y pesan menos de 145 g.</p>
+</div>
+</details><details class="uvg-opt">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">Es una naranja</summary>
+<div style="padding: 12px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto!</strong> Se parece más a C y D (peso alto y cáscara rugosa). Este método se llama <strong>«vecino más cercano»</strong>: «dime a quién te pareces y te diré qué eres».</p>
+</div>
+</details></div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">SIMULACIÓN 2</p>
+<h3 style="color: #03893d; margin: 0 0 10px;">Una neurona artificial: ¿salgo a jugar fútbol?</h3>
+<p style="margin: 0 0 16px;">Una <strong>neurona artificial</strong> recibe datos, multiplica cada uno por un <strong>peso</strong> (qué tan importante es) y los suma. Si el resultado es mayor que 0, responde <strong>SÍ</strong>.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px;">
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 220px; max-width: 280px;">
+<div style="background: #ffffff; border-radius: 8px; padding: 10px 12px; border-left: 4px solid #03893d;"><strong>¿Hace sol?</strong> · peso <strong>+3</strong></div>
+<div style="background: #ffffff; border-radius: 8px; padding: 10px 12px; border-left: 4px solid #03893d;"><strong>¿Tengo tarea?</strong> · peso <strong>−4</strong></div>
+<div style="background: #ffffff; border-radius: 8px; padding: 10px 12px; border-left: 4px solid #03893d;"><strong>¿Hay amigos?</strong> · peso <strong>+2</strong></div>
+</div>
+<div style="font-size: 26px; color: #03893d;" aria-hidden="true">→</div>
+<div style="width: 110px; height: 110px; border-radius: 50%; background: #03893d; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;"><span style="font-size: 28px; line-height: 1;">Σ</span> <span style="font-size: 13px;">Neurona</span></div>
+<div style="font-size: 26px; color: #03893d;" aria-hidden="true">→</div>
+<div style="background: #ffffff; border-radius: 10px; padding: 14px 18px; text-align: center; border: 2px dashed #03893d;">¿SÍ o NO?</div>
+</div>
+<p style="margin: 0 0 10px;">Elige un escenario y calcula antes de abrirlo (1 = sí, 0 = no):</p>
+<details class="uvg-sim" style="background: #ffffff; border-radius: 10px; margin-bottom: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">Escenario 1: sol = 1, tarea = 1, amigos = 1</summary>
+<div style="padding: 16px;">
+<p style="margin: 0 0 8px; font-family: 'Courier New',monospace; font-size: 16px;">(1×3) + (1×−4) + (1×2) = <strong>1</strong></p>
+<p style="margin: 0;"><strong style="color: #03893d;">SÍ sale a jugar.</strong> El sol y los amigos «pesan» más que la tarea.</p>
+</div>
+</details><details class="uvg-sim" style="background: #ffffff; border-radius: 10px; margin-bottom: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">Escenario 2: sol = 1, tarea = 1, amigos = 0</summary>
+<div style="padding: 16px;">
+<p style="margin: 0 0 8px; font-family: 'Courier New',monospace; font-size: 16px;">(1×3) + (1×−4) + (0×2) = <strong>−1</strong></p>
+<p style="margin: 0;"><strong style="color: #b45309;">NO sale.</strong> Sin amigos, la tarea gana.</p>
+</div>
+</details><details class="uvg-sim" style="background: #ffffff; border-radius: 10px; margin-bottom: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">Escenario 3: sol = 0, tarea = 0, amigos = 1</summary>
+<div style="padding: 16px;">
+<p style="margin: 0 0 8px; font-family: 'Courier New',monospace; font-size: 16px;">(0×3) + (0×−4) + (1×2) = <strong>2</strong></p>
+<p style="margin: 0;"><strong style="color: #03893d;">SÍ sale.</strong> Aunque esté nublado, no hay tarea y hay amigos.</p>
+</div>
+</details><details class="uvg-sim" style="background: #ffffff; border-radius: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">¿Qué significa «entrenar» esta neurona?</summary>
+<div style="padding: 16px;">
+<p style="margin: 0;">Significa <strong>ajustar los pesos</strong> (+3, −4, +2) automáticamente hasta que las decisiones sean correctas. ChatGPT y Claude hacen lo mismo, pero con <strong>miles de millones</strong> de pesos.</p>
+</div>
+</details></div>
+<h3 style="color: #03893d; margin: 0 0 6px;">4. Diagrama: una red neuronal</h3>
+<p style="margin: 0 0 16px; color: #64748b;">Al conectar muchas neuronas en capas obtenemos una <strong>red neuronal</strong>. Con muchas capas se habla de <strong>aprendizaje profundo</strong> (deep learning).</p>
+<div style="overflow-x: auto; margin-bottom: 28px;">
+<div style="display: flex; justify-content: space-around; align-items: center; gap: 12px; min-width: 520px; background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #e8f5ec;">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #64748b;">ENTRADA</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Píxeles de una foto</p>
+</div>
+<div style="font-size: 22px; color: #03893d;" aria-hidden="true">⇉</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #64748b;">CAPA OCULTA 1</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Detecta bordes</p>
+</div>
+<div style="font-size: 22px; color: #03893d;" aria-hidden="true">⇉</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #64748b;">CAPA OCULTA 2</p>
+<p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Detecta formas</p>
+</div>
+<div style="font-size: 22px; color: #03893d;" aria-hidden="true">⇉</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #64748b;">SALIDA</p>
+<div style="background: #03893d; color: #ffffff; border-radius: 8px; padding: 8px 12px;">Gato 92 %</div>
+<div style="background: #e8f5ec; border-radius: 8px; padding: 8px 12px;">Perro 8 %</div>
+<p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">Respuesta</p>
+</div>
+</div>
+</div>
+<h3 style="color: #03893d; margin: 0 0 6px;">5. Asistentes de IA que seguramente conoces</h3>
+<p style="margin: 0 0 16px; color: #64748b;">Son <strong>modelos de lenguaje</strong> (LLM, por sus siglas en inglés): redes neuronales enormes entrenadas con texto para conversar, explicar, resumir, traducir y ayudar a programar.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px;">
+<div class="uvg-card" style="flex: 1 1 200px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d; padding: 20px; text-align: center;">
+<p style="margin: 0 0 4px; font-size: 20px; color: #03893d;">ChatGPT</p>
+<p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Creado por OpenAI</p>
+<p style="margin: 0; font-size: 14px;">Uno de los asistentes más populares; conversa, escribe y analiza imágenes.</p>
+</div>
+<div class="uvg-card" style="flex: 1 1 200px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d; padding: 20px; text-align: center;">
+<p style="margin: 0 0 4px; font-size: 20px; color: #03893d;">Claude</p>
+<p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Creado por Anthropic</p>
+<p style="margin: 0; font-size: 14px;">Destaca en textos largos, razonamiento y programación.</p>
+</div>
+<div class="uvg-card" style="flex: 1 1 200px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d; padding: 20px; text-align: center;">
+<p style="margin: 0 0 4px; font-size: 20px; color: #03893d;">Gemini</p>
+<p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Creado por Google</p>
+<p style="margin: 0; font-size: 14px;">Integrado en servicios de Google como el buscador y Gmail.</p>
+</div>
+<div class="uvg-card" style="flex: 1 1 200px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d; padding: 20px; text-align: center;">
+<p style="margin: 0 0 4px; font-size: 20px; color: #03893d;">Copilot</p>
+<p style="margin: 0 0 8px; font-size: 13px; color: #64748b;">Creado por Microsoft</p>
+<p style="margin: 0; font-size: 14px;">Integrado en Windows, Word, Excel y otras herramientas de Microsoft.</p>
+</div>
+</div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">SIMULACIÓN 3</p>
+<h3 style="color: #03893d; margin: 0 0 10px;">¿Cómo escriben ChatGPT y Claude? Prediciendo la siguiente palabra</h3>
+<p style="margin: 0 0 16px;">Un modelo de lenguaje no «busca» la respuesta en una base de datos: <strong>calcula qué palabra es más probable que siga</strong>, la escribe y repite el proceso. Completa la frase:</p>
+<div style="background: #ffffff; border-radius: 10px; padding: 18px; margin-bottom: 14px; font-size: 20px; text-align: center;">La capital de Guatemala es la ciudad de <span style="display: inline-block; min-width: 90px; border-bottom: 3px solid #03893d;">&nbsp;</span></div>
+<p style="margin: 0 0 8px;">Probabilidades que calcula el modelo (ejemplo ilustrativo):</p>
+<div style="background: #ffffff; border-radius: 10px; padding: 16px; margin-bottom: 14px;">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="width: 110px;">Guatemala</span><span style="width: 44px; text-align: right;">86 %</span></div>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="width: 110px;">Antigua</span><span style="width: 44px; text-align: right;">9 %</span></div>
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;"><span style="width: 110px;">Xela</span><span style="width: 44px; text-align: right;">4 %</span></div>
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 110px;">pizza</span><span style="width: 44px; text-align: right;">1 %</span></div>
+</div>
+<details class="uvg-sim" style="background: #ffffff; border-radius: 10px; margin-bottom: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">Ver la palabra que elige el modelo</summary>
+<div style="padding: 16px;">
+<p style="margin: 0 0 8px; font-size: 18px;">La capital de Guatemala es la ciudad de <strong style="color: #03893d;">Guatemala</strong></p>
+<p style="margin: 0;">Elige la opción más probable. Después vuelve a calcular las probabilidades para la siguiente palabra, y así una y otra vez hasta completar toda la respuesta. «Antigua» tiene algo de probabilidad porque fue capital en el pasado: el modelo aprendió esa relación de los textos.</p>
+</div>
+</details><details class="uvg-sim" style="background: #ffffff; border-radius: 10px; border: 1px solid #e8f5ec;">
+<summary style="background: #03893d; color: #ffffff; padding: 12px 16px; border-radius: 10px;">¿Por qué a veces la IA se equivoca o «inventa»?</summary>
+<div style="padding: 16px;">
+<p style="margin: 0;">Porque genera lo que <strong>suena probable</strong>, no necesariamente lo que es <strong>verdadero</strong>. A esos errores se les llama <strong>alucinaciones</strong>. Por eso siempre debes verificar datos importantes en fuentes confiables.</p>
+</div>
+</details></div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">SIMULACIÓN 4</p>
+<h3 style="color: #03893d; margin: 0 0 10px;">Escribe mejores instrucciones (prompts)</h3>
+<p style="margin: 0 0 16px;">La calidad de la respuesta de ChatGPT o Claude depende mucho de cómo preguntes. Compara estas dos conversaciones de ejemplo:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 300px; background: #ffffff; border-radius: 12px; padding: 16px;">
+<p style="margin: 0 0 10px; font-size: 13px; color: #b45309;">PROMPT VAGO</p>
+<div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+<div style="background: #03893d; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; max-width: 85%;">Explícame la IA.</div>
+</div>
+<details class="uvg-sim">
+<summary style="background: #026b30; color: #ffffff; padding: 10px 14px; border-radius: 10px; font-size: 14px;">Enviar mensaje</summary>
+<div style="display: flex; justify-content: flex-start; margin-top: 10px;">
+<div style="background: #f1f8f4; border-radius: 14px 14px 14px 4px; padding: 10px 14px; max-width: 85%; font-size: 14px;">La inteligencia artificial es un campo amplio de la informática que abarca el aprendizaje automático, el procesamiento del lenguaje natural, la visión por computadora, los sistemas expertos… <em>(una respuesta larga y general)</em></div>
+</div>
+</details></div>
+<div style="flex: 1 1 300px; background: #ffffff; border-radius: 12px; padding: 16px;">
+<p style="margin: 0 0 10px; font-size: 13px; color: #03893d;">PROMPT CLARO</p>
+<div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+<div style="background: #03893d; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; max-width: 85%;">Soy estudiante preuniversitario. Explícame en 3 oraciones qué es la IA, con un ejemplo de la vida diaria.</div>
+</div>
+<details class="uvg-sim">
+<summary style="background: #026b30; color: #ffffff; padding: 10px 14px; border-radius: 10px; font-size: 14px;">Enviar mensaje</summary>
+<div style="display: flex; justify-content: flex-start; margin-top: 10px;">
+<div style="background: #f1f8f4; border-radius: 14px 14px 14px 4px; padding: 10px 14px; max-width: 85%; font-size: 14px;">La IA es tecnología que permite a las computadoras aprender de ejemplos. En lugar de seguir solo reglas fijas, encuentra patrones en los datos. Por ejemplo, tu celular reconoce tu cara porque aprendió de muchas fotos tuyas.</div>
+</div>
+</details></div>
+</div>
+<div style="background: #ffffff; border-left: 4px solid #03893d; border-radius: 8px; padding: 14px 16px; margin-top: 16px;">
+<p style="margin: 0;"><strong>Fórmula para un buen prompt:</strong> quién eres + qué necesitas + formato (largo, lista, tabla) + un ejemplo o contexto.</p>
+</div>
+</div>
+<h3 style="color: #03893d; margin: 0 0 6px;">6. Tres formas en que aprende una IA</h3>
+<p style="margin: 0 0 16px; color: #64748b;">Haz clic en cada tipo para ver un ejemplo.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; align-items: flex-start;"><details class="uvg-sim" style="flex: 1 1 220px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">01 · Supervisado</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Aprende con ejemplos que ya tienen la respuesta correcta, como la simulación de las frutas o un filtro de spam.</p>
+</div>
+</details><details class="uvg-sim" style="flex: 1 1 220px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">02 · No supervisado</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Recibe datos sin respuestas y forma grupos por sí sola, como una tienda que agrupa a clientes con gustos parecidos.</p>
+</div>
+</details><details class="uvg-sim" style="flex: 1 1 220px; background: #ffffff; border-radius: 12px; border-bottom: 4px solid #03893d;">
+<summary style="background: #03893d; color: #ffffff; border-radius: 12px 12px 0 0; padding: 14px; text-align: center;">03 · Por refuerzo</summary>
+<div style="padding: 14px; font-size: 14px;">
+<p style="margin: 0;">Aprende por prueba y error con premios y castigos. Los asistentes como ChatGPT y Claude también se afinan así: personas califican sus respuestas y el modelo aprende a dar las mejores.</p>
+</div>
+</details></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 24px; margin-bottom: 24px; border: 2px solid #03893d;">
+<h3 style="color: #03893d; margin-top: 0;">7. Usar la IA con responsabilidad</h3>
+<ul style="margin: 0; padding-left: 20px;">
+<li style="margin-bottom: 8px;"><strong>Verifica:</strong> ChatGPT, Claude y otros asistentes pueden equivocarse con mucha seguridad.</li>
+<li style="margin-bottom: 8px;"><strong>Sesgos:</strong> si los datos de entrenamiento son injustos o incompletos, la IA también lo será.</li>
+<li style="margin-bottom: 8px;"><strong>Privacidad:</strong> no compartas contraseñas ni datos personales en un chat de IA.</li>
+<li><strong>Honestidad académica:</strong> úsala para aprender y pedir explicaciones, no para entregar trabajos que no hiciste.</li>
+</ul>
+</div>
+<div style="background: #f1f8f4; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+<p style="margin: 0 0 4px; font-size: 13px; color: #03893d;">PONTE A PRUEBA</p>
+<h3 style="color: #03893d; margin: 0 0 16px;">Elige la respuesta correcta</h3>
+<p style="margin: 0 0 10px;">1. ¿Cómo genera ChatGPT o Claude una respuesta?</p>
+<details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">a) Copia la respuesta de una página web</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">Incorrecto.</strong> No copia: genera texto nuevo.</p>
+</div>
+</details><details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">b) Predice la siguiente palabra más probable, una tras otra</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto!</strong> Así funcionan los modelos de lenguaje.</p>
+</div>
+</details><details class="uvg-opt" style="margin-bottom: 20px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">c) Una persona escribe cada respuesta en tiempo real</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">Incorrecto.</strong> Las respuestas las genera el modelo automáticamente.</p>
+</div>
+</details>
+<p style="margin: 0 0 10px;">2. ¿Qué significa «entrenar» una red neuronal?</p>
+<details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">a) Ajustar sus pesos hasta que acierte</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto!</strong> Como en la simulación de la neurona.</p>
+</div>
+</details><details class="uvg-opt" style="margin-bottom: 20px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">b) Escribir todas sus reglas a mano</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">Incorrecto.</strong> Eso es programación tradicional.</p>
+</div>
+</details>
+<p style="margin: 0 0 10px;">3. Un chatbot te da un dato histórico con mucha seguridad. ¿Qué haces?</p>
+<details class="uvg-opt" style="margin-bottom: 8px;">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">a) Lo copio tal cual; la IA nunca se equivoca</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #b45309;">Cuidado.</strong> La IA puede «alucinar» datos falsos.</p>
+</div>
+</details><details class="uvg-opt">
+<summary style="background: #ffffff; border-radius: 10px; padding: 12px 16px; border: 2px solid #d5e9dc;">b) Lo verifico en una fuente confiable</summary>
+<div style="padding: 10px 16px;">
+<p style="margin: 0;"><strong style="color: #03893d;">¡Correcto!</strong> Es la forma responsable de usar la IA.</p>
+</div>
+</details></div>
+<h3 style="color: #03893d; margin: 0 0 14px;">Glosario rápido</h3>
+<div style="overflow-x: auto; margin-bottom: 24px;">
+<table style="width: 100%; border-collapse: collapse;">
+<thead>
+<tr style="background: #03893d; color: #ffffff;">
+<th style="padding: 12px; text-align: left;">Término</th>
+<th style="padding: 12px; text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background: #ffffff;">
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Algoritmo</td>
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Conjunto de pasos ordenados para resolver un problema.</td>
+</tr>
+<tr style="background: #f1f8f4;">
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Modelo</td>
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Lo que la IA aprendió después del entrenamiento.</td>
+</tr>
+<tr style="background: #ffffff;">
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">LLM</td>
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Modelo de lenguaje grande, como los que usan ChatGPT y Claude.</td>
+</tr>
+<tr style="background: #f1f8f4;">
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Prompt</td>
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">La instrucción o pregunta que le escribes a un asistente de IA.</td>
+</tr>
+<tr style="background: #ffffff;">
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Peso</td>
+<td style="padding: 12px; border-bottom: 1px solid #e8f5ec;">Número que indica qué tan importante es una entrada para una neurona.</td>
+</tr>
+<tr style="background: #f1f8f4;">
+<td style="padding: 12px;">Alucinación</td>
+<td style="padding: 12px;">Respuesta de la IA que suena correcta pero es falsa.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="color: #475569; font-size: 16px; margin: 0 0 25px;">&nbsp;</p>
+<p style="text-align: center;"><a style="display: inline-block; background-color: #03893d; color: #ffffff; padding: 15px 45px; border-radius: 8px; text-decoration: none; font-size: 17px;" href="proyecto-final.html"> Siguiente →</a></p>
+<hr style="border-width: 1px 0px 0px; border-style: solid none none; border-color: #e8f5ec currentcolor currentcolor; margin: 32px 0px 16px;">
+<p style="text-align: center; color: #64748b; font-size: 13px; margin: 0;">Universidad del Valle de Guatemala | Campus Altiplano</p>
+</div>
+</article><div class="completion"><div><b>Un paso más en tu recorrido.</b><p>Marca esta página cuando hayas terminado de revisarla.</p></div><button class="button complete-button" data-id="g9aca32b5ac9ff546e91268cba4ee73b8" aria-pressed="false">Marcar como completado ✓</button></div><nav class="page-navigation" aria-label="Entre lecciones"><a class="button outline" href="actividad-3.html">← Anterior</a><a class="button" href="proyecto-final.html">Siguiente →</a></nav><footer><div class="footer-identities"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="identity-divider" aria-hidden="true"></span><svg class="engineering-logo" role="img" aria-label="UVG, Facultad de Ingeniería" viewBox="45 55 611 216"><image href="assets/logo-ingenieria.png" width="721" height="344"/></svg></div></footer></main></div><dialog id="searchDialog"><div class="search-head"><label for="searchInput">Buscar en el curso</label><button id="closeSearch" aria-label="Cerrar búsqueda">✕</button></div><input id="searchInput" type="search" placeholder="Prueba con Arduino, binario o prompts…"><div id="searchResults" aria-live="polite"></div></dialog></body></html>
