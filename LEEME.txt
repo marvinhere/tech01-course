@@ -2,7 +2,7 @@ TECH01 — Sitio del curso · Verde de la referencia proporcionada
 
 PARA ABRIR EL CURSO
 1. Descomprime la carpeta completa.
-2. Puedes abrir index.html directamente. Las páginas, la búsqueda, las imágenes y los videos MP4 incluidos funcionan localmente. Los siete videos de YouTube permanecen incrustados y visibles. Si abres el HTML directamente con file://, YouTube puede mostrar el error 153 por falta de un origen HTTP(S); utiliza el iniciador local para reproducirlos dentro de la página.
+2. Puedes abrir index.html directamente. Las páginas, la búsqueda y las imágenes funcionan localmente. Los siete videos de YouTube permanecen incrustados y visibles. Si abres el HTML directamente con file://, YouTube puede mostrar el error 153 por falta de un origen HTTP(S); utiliza el iniciador local para reproducirlos dentro de la página.
 3. Para reproducir YouTube DENTRO de las lecciones en tu computadora, utiliza INICIAR-CURSO.bat (Windows) o INICIAR-CURSO.command (macOS). Necesitan Python 3 instalado. También puedes abrir una terminal en esta carpeta y ejecutar:
    python3 iniciar-curso.py
    En Windows también puedes usar: py -3 iniciar-curso.py
@@ -13,7 +13,7 @@ VIDEOS DE YOUTUBE
 El error 153 indica que el reproductor no recibe HTTP Referer o la identificación equivalente del sitio. Un archivo abierto con file:// no tiene un origen web HTTP(S) válido. No se puede corregir esa limitación agregando un dominio ficticio.
 La integración actual utiliza strict-origin-when-cross-origin, el origen real del sitio, reproductores de proporción 16:9 y un enlace directo permanente a cada clase. Los reproductores se mantienen visibles incluso si YouTube informa un error. El enlace secundario permite abrir el video en YouTube sin sustituir el reproductor incrustado.
 El iniciador local sirve Referrer-Policy: strict-origin-when-cross-origin. Si publicas el sitio, evita configurar cabeceras no-referrer o same-origin que bloqueen la identificación requerida por YouTube.
-Los videos de YouTube y los laboratorios externos requieren internet y dependen de la disponibilidad y permisos de sus proveedores. Los 3 MP4 incluidos se conservan sin modificaciones. No se descargaron los videos de YouTube.
+Los videos de YouTube y los laboratorios externos requieren internet y dependen de la disponibilidad y permisos de sus proveedores. El curso no incluye archivos de video: todos los videos son inserciones de YouTube. No se descargaron los videos de YouTube.
 Se comprobó que los siete videos conservan su iframe y que el reproductor permanece visible tanto en file:// como en HTTP(S), incluso al recibir un error de reproducción; también se probó el servidor local mediante peticiones HTTP. No se ha verificado la reproducción real de YouTube desde un navegador en este entorno.
 
 DISEÑO E IDENTIDAD
@@ -23,7 +23,7 @@ Referencia de colores: https://altiplano.uvg.edu.gt/nosotros/doc/Manual_logo_UVG
 Referencia técnica de YouTube: https://developers.google.com/youtube/terms/required-minimum-functionality#embedded-player-api-client-identity
 
 CONTENIDO
-27 páginas en total. Se incluyen las 17 páginas HTML originales adaptadas, el examen con sus 5 preguntas y 10 puntos, los índices del curso y por semana, y la biblioteca de recursos. Se conservan los 3 videos MP4, las 5 imágenes del curso, las actividades, los ocho prompts del proyecto y los agradecimientos.
+27 páginas en total. Se incluyen las 17 páginas HTML originales adaptadas, el examen con sus 5 preguntas y 10 puntos, los índices del curso y por semana, y la política de privacidad. Se conservan las imágenes del curso, las actividades, los ocho prompts del proyecto y los agradecimientos.
 Las plantillas y archivos originales sin adaptar están en recursos/plantillas-originales.zip. mapa-migracion.json documenta la correspondencia entre el curso original y el sitio.
 
 AVANCE Y ACTIVIDADES
