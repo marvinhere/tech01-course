@@ -363,10 +363,12 @@
 
     const params = new URLSearchParams(location.search);
     const oauthError = params.get('error_description') || params.get('error');
-    if (params.has('code') || oauthError) history.replaceState(null, '', location.pathname + location.hash);
 
+    // getSession espera a que Supabase canjee el ?code= de Google (y lo quite de la URL).
+    // Por eso la URL no se toca antes: si se borra el código, la sesión nunca se crea.
     const { data, error } = await client.auth.getSession();
     const session = data && data.session;
+    if (params.has('code') || oauthError) history.replaceState(null, '', location.pathname + location.hash);
     await domReady;
     if (!session) {
       if (error && hadToken) { setStatus('offline'); return; } // sin internet: se sigue con la copia local
