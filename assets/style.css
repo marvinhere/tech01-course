@@ -201,3 +201,103 @@ html.auth-gate body>*:not(.auth-screen){display:none!important}
 .nav-signout{padding:9px 12px;background:#fff;color:#414042;border:1.5px solid #17b53c;border-radius:0;font-size:12px}
 .nav-signout:hover{background:#17b53c;color:#fff}
 @media(max-width:760px){.nav-login span,.nav-user-name{display:none}.nav-login{padding:7px}}
+
+/* Entrega del proyecto final (assets/entrega.js) */
+.entrega{margin:34px 0 10px;padding:26px;border:1.5px solid #414042;box-shadow:6px 6px 0 #17b53c;background:#fff}
+.entrega h2{margin:0 0 14px;font-size:22px;color:#414042}
+.entrega-status{display:flex;flex-direction:column;gap:2px;padding:14px 16px;margin-bottom:14px;border-left:5px solid #9aa39a;background:#f6f7f5}
+.entrega-status span{font-size:13px;color:#626262}
+.entrega-status.is-pendiente{border-color:#d19d25;background:#fdf8ec}
+.entrega-status.is-rechazado{border-color:#b3261e;background:#fdf1f0}
+.entrega-status.is-aceptado{border-color:#17b53c;background:#eef9f0}
+.entrega-comment{margin:8px 0 0;font-size:14px}
+.entrega-help{margin:0 0 14px;color:#414042}
+.entrega-form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.entrega-form input[type=file]{flex:1 1 240px;min-width:0;padding:10px;border:1.5px dashed #17b53c;background:#f6fbf6;font-size:14px}
+.entrega-msg{min-height:1.5em;margin:10px 0 0;font-size:14px;color:#626262}
+.entrega-msg.is-error{color:#b3261e}
+
+/* Navbar: enlace al panel docente */
+.nav-admin{font-weight:700;color:#14351d;border-bottom:2px solid #17b53c}
+@media(max-width:760px){.nav-admin{display:none}}
+
+/* Panel docente (admin.html) */
+.admin-page header nav{display:flex}
+.admin{max-width:1180px;margin:0 auto;padding:34px 16px 60px}
+.admin h1{margin:0 0 4px;font-size:30px}
+.admin h2{margin:0;font-size:20px}
+.admin-lead{color:#626262;margin:0 0 26px}
+.admin section{margin-bottom:40px}
+.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.admin-filters{display:flex;flex-wrap:wrap;gap:6px}
+.admin-filters button{padding:7px 12px;background:#fff;border:1.5px solid #d2d2d2;font-size:13px}
+.admin-filters button[aria-pressed=true]{border-color:#17b53c;background:#17b53c;color:#14351d;font-weight:700}
+.admin-count{color:#626262;font-size:14px}
+.admin-table-wrap{overflow-x:auto;border:1.5px solid #414042;background:#fff}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th{text-align:left;padding:10px 12px;background:#f3f5f2;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#626262;white-space:nowrap}
+.admin-table td{padding:12px;border-top:1px solid #e4e4e4;vertical-align:top}
+.admin-table td small{display:block;color:#626262;font-size:12px;max-width:340px}
+.admin-table progress{width:140px;accent-color:#17b53c}
+.admin-empty{text-align:center;color:#626262;padding:28px!important}
+.estado-badge{display:inline-block;padding:2px 9px;font-size:12px;font-weight:700;border-radius:20px;background:#ececec;color:#414042;white-space:nowrap}
+.estado-badge.is-pendiente{background:#fbecc8;color:#6b4c00}
+.estado-badge.is-aceptado{background:#d5f2dc;color:#0e5a22}
+.estado-badge.is-rechazado{background:#f8d9d6;color:#8a1c14}
+.admin-cert{display:block;margin-top:4px;font-size:12px;text-decoration:underline}
+.admin-actions{white-space:nowrap}
+.admin-btn{padding:6px 10px;margin:0 4px 4px 0;background:#fff;border:1.5px solid #414042;font-size:12px}
+.admin-btn:hover{background:#f3f5f2}
+.admin-btn.is-accept{border-color:#17b53c;background:#17b53c;color:#14351d;font-weight:700}
+.admin-btn.is-reject{border-color:#b3261e;color:#b3261e}
+.admin-btn:disabled{opacity:.5;cursor:progress}
+.admin-dialog{width:min(480px,calc(100% - 32px));border:1.5px solid #414042;box-shadow:6px 6px 0 #17b53c;padding:24px}
+.admin-dialog h2{margin:0 0 4px;font-size:20px}
+.admin-dialog-student{margin:0 0 16px;color:#626262;font-size:14px}
+.admin-dialog label{display:block;margin-bottom:14px;font-weight:700;font-size:14px}
+.admin-dialog label[hidden]{display:none}
+.admin-dialog label small{font-weight:400;color:#626262}
+.admin-dialog input,.admin-dialog textarea{display:block;width:100%;margin-top:6px;padding:9px 10px;border:1.5px solid #bdbdbd;font:inherit;font-weight:400}
+.admin-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.admin-play{width:calc(100% - 32px);height:calc(100% - 32px);max-width:none;max-height:none;padding:0;border:1.5px solid #414042;display:none;flex-direction:column}
+.admin-play[open]{display:flex}
+.admin-play-bar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#f3f5f2;font-size:13px}
+.admin-play-bar span{color:#626262;flex:1}
+.admin-play iframe{flex:1;width:100%;border:0;background:#000}
+
+/* Certificado (certificado.html) */
+.cert-page header nav{display:flex}
+.cert-main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+.cert-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.cert-toolbar p{margin:0}
+.cert-buttons{display:flex;gap:10px}
+.cert-valid{display:inline-block;padding:3px 10px;margin-right:6px;background:#d5f2dc;color:#0e5a22;font-weight:700;border-radius:20px}
+.cert-search{max-width:520px}
+.cert-search label{display:block;font-weight:700;margin-bottom:8px}
+.cert-search div{display:flex;gap:10px}
+.cert-search input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid #414042;font:inherit;text-transform:uppercase}
+.cert{aspect-ratio:297/210;width:100%;background:#fff;padding:2.2%;border:1px solid #d2d2d2;box-shadow:0 10px 30px rgba(0,0,0,.08);container-type:inline-size}
+.cert-inner{height:100%;border:3px solid #17b53c;outline:1px solid #414042;outline-offset:-10px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4.5cqw 7cqw 3.5cqw;color:#414042}
+.cert-logos{display:flex;align-items:center;gap:3cqw;margin-bottom:3cqw}
+.cert-logos .campus-logo{height:6cqw;width:auto}
+.cert-logos .engineering-logo{height:5.4cqw;width:auto}
+.cert-divider{width:1px;height:5cqw;background:#bdbdbd}
+.cert-kicker{margin:0;font-size:1.5cqw;font-weight:700;letter-spacing:.5cqw;text-transform:uppercase;color:#17b53c}
+.cert-to{margin:2.4cqw 0 .6cqw;font-size:1.6cqw;color:#626262}
+.cert-name{margin:0;font-size:4.6cqw;line-height:1.15;font-family:Georgia,'Times New Roman',serif;color:#14351d;border-bottom:2px solid #17b53c;padding:0 3cqw .8cqw}
+.cert-text{max-width:64cqw;margin:2.2cqw 0 0;font-size:1.6cqw;line-height:1.55}
+.cert-date{margin:1.4cqw 0 0;font-size:1.4cqw;color:#626262}
+.cert-foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+.cert-sign{display:flex;flex-direction:column;align-items:center;font-size:1.3cqw;min-width:28cqw}
+.cert-sign b{font-size:1.5cqw}
+.cert-line{width:100%;border-top:1.5px solid #414042;margin-bottom:.6cqw}
+.cert-verify{display:flex;align-items:center;gap:1.4cqw;text-align:left;font-size:1.1cqw;color:#626262}
+.cert-verify img{width:8cqw;height:8cqw;image-rendering:pixelated}
+.cert-verify b{display:block;font-size:1.4cqw;color:#414042;letter-spacing:.1cqw}
+.cert-verify span{display:block}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  .cert-page header,.cert-toolbar,.cert-search,.lock-toast{display:none!important}
+  .cert-page,.cert-main{margin:0;padding:0;max-width:none;background:#fff}
+  .cert{width:297mm;height:210mm;aspect-ratio:auto;border:0;box-shadow:none;padding:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

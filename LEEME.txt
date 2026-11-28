@@ -42,5 +42,13 @@ CUENTAS DE ESTUDIANTE (SUPABASE + GOOGLE)
 Registro por estudiante: en Supabase → Table Editor → student_progress ves cada estudiante (nombre, correo, avance completo). Para un resumen: select * from resumen_estudiantes; en el SQL Editor.
 El inicio de sesión requiere internet y que el curso se abra por http(s); no funciona con file://.
 
+ENTREGAS, PANEL DOCENTE Y CERTIFICADOS
+1. En Supabase → SQL Editor ejecuta supabase/entregas.sql (después de schema.sql).
+2. Regístrate como docente: insert into public.admins (email) values ('tu-correo@gmail.com');
+3. El estudiante sube su index.html al final de proyecto-final.html. Queda "pendiente de revisión".
+4. En admin.html (enlace "Panel docente" en la barra superior, solo visible para docentes) puedes descargar o probar cada juego, y aceptarlo o rechazarlo con un comentario.
+5. Al aceptar se genera el certificado automáticamente (código TECH01-XXXX-XXXX). El estudiante lo ve en el proyecto final y lo descarga en PDF desde certificado.html. Cualquiera puede verificarlo con el código o el QR.
+Rechazar un proyecto ya aceptado revoca su certificado. Los juegos se prueban en un marco aislado para que su código no pueda acceder a tu sesión.
+
 PUBLICACIÓN
 Conserva la estructura de carpetas y los nombres de archivo al subirlo a un servidor estático. index.html debe quedar en la raíz del sitio. No requiere compilación ni acceso al archivo .imscc original; las cuentas de estudiante usan Supabase (ver arriba). Los archivos del iniciador local son opcionales para publicar el sitio.

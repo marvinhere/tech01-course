@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17b53c"><meta name="description" content="Verificación de certificados del curso TECH01, Universidad del Valle de Guatemala, Campus Altiplano."><title>Certificado · TECH01</title><link rel="stylesheet" href="assets/style.css"><script src="assets/supabase-config.js"></script><script src="assets/cloud-sync.js"></script><script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script><script defer src="assets/certificado.js"></script></head>
+<body class="cert-page"><header><a class="brand" href="index.html"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="course-badge">TECH01<span>_</span></span></a><nav aria-label="Principal"><a class="toplink" href="index.html">Inicio</a><a class="toplink" href="contenido.html">Contenido</a></nav></header>
+<main class="cert-main" id="main">
+<div class="cert-toolbar" id="certToolbar"><p id="certStatus" role="status">Verificando certificado…</p><div class="cert-buttons" id="certButtons" hidden><button type="button" class="button" id="certPrint">Descargar PDF</button><button type="button" class="button outline" id="certCopy">Copiar enlace</button></div></div>
+<form class="cert-search" id="certSearch" hidden><label for="certCode">Verificar un certificado</label><div><input id="certCode" type="text" placeholder="TECH01-XXXX-XXXX" autocomplete="off" required><button type="submit" class="button">Verificar</button></div></form>
+<article class="cert" id="cert" hidden aria-label="Certificado">
+<div class="cert-inner">
+<div class="cert-logos"><svg class="campus-logo" role="img" aria-label="Universidad del Valle de Guatemala, Campus Altiplano" viewBox="118 534 1153 322"><image href="assets/logo-uvg-altiplano.png" width="1390" height="1390"/></svg><span class="cert-divider" aria-hidden="true"></span><svg class="engineering-logo" role="img" aria-label="UVG, Facultad de Ingeniería" viewBox="45 55 611 216"><image href="assets/logo-ingenieria.png" width="721" height="344"/></svg></div>
+<p class="cert-kicker">Certificado de finalización</p>
+<p class="cert-to">Se otorga el presente certificado a</p>
+<h1 class="cert-name" id="certName"></h1>
+<p class="cert-text">por haber completado satisfactoriamente el curso <b>TECH01: algoritmos, programación, inteligencia artificial y robótica</b>, incluido su proyecto final: un videojuego web 3D desarrollado con apoyo de inteligencia artificial.</p>
+<p class="cert-date" id="certDate"></p>
+<div class="cert-foot">
+<div class="cert-sign"><span class="cert-line"></span><b>Lic. Marvin Quiñónez</b><span>Catedrático del curso · Facultad de Ingeniería</span></div>
+<div class="cert-verify"><img id="certQr" alt="Código QR para verificar este certificado" width="84" height="84"><div><b id="certCodeText"></b><span>Verifica su validez en</span><span id="certUrl"></span></div></div>
+</div>
+</div>
+</article>
+</main>
+</body></html>

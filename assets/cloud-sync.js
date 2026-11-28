@@ -8,7 +8,11 @@
   'use strict';
   const CFG = window.TECH01_SUPABASE || {};
   const enabled = !!(CFG.url && CFG.anonKey) && /^https?:$/.test(location.protocol);
-  if (!enabled) return;
+  // Otras páginas (entrega, panel docente, certificado) esperan aquí la sesión:
+  // TECH01_CLOUD.ready → { client, user } (user es null sin sesión) o null si no hay conexión.
+  let resolveReady;
+  window.TECH01_CLOUD = { enabled, ready: new Promise(resolve => { resolveReady = resolve; }) };
+  if (!enabled) { resolveReady(null); return; }
 
   const SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
   const TABLE = 'student_progress';
@@ -22,7 +26,7 @@
 
   // Acceso directo a localStorage, sin pasar por los avisos de cambios del curso.
   let nativeSet = null, nativeRemove = null;
-  try { nativeSet = Storage.prototype.setItem; nativeRemove = Storage.prototype.removeItem; } catch (e) { return; }
+  try { nativeSet = Storage.prototype.setItem; nativeRemove = Storage.prototype.removeItem; } catch (e) { resolveReady(null); return; }
   const ls = {
     get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
     set(key, value) { try { nativeSet.call(localStorage, key, value); } catch (e) { /* sin espacio */ } },
@@ -35,7 +39,7 @@
   };
 
   // Páginas que se pueden ver sin iniciar sesión (el inicio muestra el botón en el navbar).
-  const PUBLIC_PAGES = new Set(['index.html', 'privacidad.html']);
+  const PUBLIC_PAGES = new Set(['index.html', 'privacidad.html', 'certificado.html']);
   const isPublic = PUBLIC_PAGES.has(location.pathname.split('/').pop() || 'index.html');
 
   // Sin sesión guardada se oculta el curso desde el primer momento (CSS: html.auth-gate).
@@ -290,6 +294,7 @@
       name.textContent = String(p.full_name || p.email || '').split(' ')[0];
       name.title = p.email || '';
       el.querySelector('.nav-signout').addEventListener('click', signOut);
+      addAdminLink(el);
     } else {
       el = document.createElement('button');
       el.type = 'button';
@@ -301,6 +306,25 @@
     const search = header.querySelector('.search-trigger');
     const menu = header.querySelector('.mobile-menu');
     if (search) search.after(el); else if (menu) menu.before(el); else header.append(el);
+  }
+
+  // Enlace "Panel docente" solo para administradores (se consulta una vez por sesión del navegador).
+  async function addAdminLink(container) {
+    const cacheKey = 'tech01-is-admin-' + user.id;
+    let admin = null;
+    try { admin = sessionStorage.getItem(cacheKey); } catch (e) { /* nada */ }
+    if (admin === null) {
+      const { data, error } = await client.rpc('is_admin');
+      if (error) return;
+      admin = data ? '1' : '0';
+      try { sessionStorage.setItem(cacheKey, admin); } catch (e) { /* nada */ }
+    }
+    if (admin !== '1') return;
+    const link = document.createElement('a');
+    link.className = 'nav-admin';
+    link.href = 'admin.html';
+    link.textContent = 'Panel docente';
+    container.prepend(link);
   }
 
   function notice(text) {
@@ -355,6 +379,7 @@
       await domReady;
       if (startedGated) showGate('error', 'No se pudo conectar con el servidor del curso. Revisa tu conexión a internet y recarga la página.');
       else setStatus('offline');
+      resolveReady(null);
       return;
     }
     client = window.supabase.createClient(CFG.url, CFG.anonKey, {
@@ -371,9 +396,9 @@
     if (params.has('code') || oauthError) history.replaceState(null, '', location.pathname + location.hash);
     await domReady;
     if (!session) {
-      if (error && hadToken) { setStatus('offline'); return; } // sin internet: se sigue con la copia local
+      if (error && hadToken) { setStatus('offline'); resolveReady(null); return; } // sin internet: se sigue con la copia local
       const message = oauthError ? 'No se pudo iniciar sesión: ' + oauthError : '';
-      if (isPublic) { renderNav(); if (message) notice(message); return; }
+      if (isPublic) { renderNav(); if (message) notice(message); resolveReady({ client, user: null }); return; }
       showGate('login', message);
       return;
     }
@@ -407,6 +432,7 @@
     }
     try { sessionStorage.removeItem(RELOAD_FLAG); } catch (e) { /* nada */ }
     hideGate();
+    resolveReady({ client, user });
   }
 
   start();
