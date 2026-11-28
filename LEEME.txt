@@ -27,11 +27,20 @@ CONTENIDO
 Las plantillas y archivos originales sin adaptar están en recursos/plantillas-originales.zip. mapa-migracion.json documenta la correspondencia entre el curso original y el sitio.
 
 AVANCE Y ACTIVIDADES
-El avance y los resultados se guardan solo en el navegador y dispositivo actuales cuando el navegador permite almacenamiento local. Cambiar entre file:// y el servidor local, o entre dominios o puertos, genera un espacio de almacenamiento diferente. El iniciador usa el puerto 8765 siempre que esté disponible.
-Descargar mi avance genera un registro JSON para conservarlo; no sincroniza dispositivos ni restaura el avance.
-El examen es una autoevaluación con reintentos y respuestas disponibles en el cliente. No sustituye una evaluación segura. La versión original limitaba los intentos a uno; este sitio permite práctica libre y no emite calificaciones oficiales.
-No hay cuentas de estudiantes, recepción de tareas, sincronización ni calificaciones centralizadas. Coordina las entregas por el canal que indiques a los estudiantes.
+Con Supabase configurado (ver CUENTAS DE ESTUDIANTE), cada estudiante inicia sesión con Google y su avance se guarda en su cuenta: páginas completadas, examen, retos de Robi y laboratorio de Arduino. Puede continuar desde cualquier computadora. Al cerrar sesión se borra la copia local, así otro estudiante puede usar la misma computadora.
+Sin Supabase configurado, o al abrir el curso con file://, el avance se guarda solo en el navegador actual, como antes.
+El examen es una autoevaluación con reintentos y respuestas disponibles en el cliente. No sustituye una evaluación segura.
 Para guardar una lección en PDF, utiliza Imprimir / PDF en la página.
 
+CUENTAS DE ESTUDIANTE (SUPABASE + GOOGLE)
+1. Crea un proyecto en https://supabase.com.
+2. En SQL Editor ejecuta el archivo supabase/schema.sql (crea la tabla student_progress, sus permisos y la vista resumen_estudiantes).
+3. En Google Cloud Console crea un "ID de cliente de OAuth" tipo Aplicación web. En "URI de redireccionamiento autorizados" agrega la URL de callback que muestra Supabase en Authentication → Sign In / Providers → Google (https://TU-PROYECTO.supabase.co/auth/v1/callback).
+4. En Supabase → Authentication → Sign In / Providers → Google: actívalo y pega el Client ID y el Client Secret.
+5. En Supabase → Authentication → URL Configuration: Site URL = la dirección donde publicas el curso, y en Redirect URLs agrega https://TU-DOMINIO/** (y http://127.0.0.1:8765/** si usas el iniciador local).
+6. Copia la Project URL y la anon public key (Project Settings → API) en assets/supabase-config.js.
+Registro por estudiante: en Supabase → Table Editor → student_progress ves cada estudiante (nombre, correo, avance completo). Para un resumen: select * from resumen_estudiantes; en el SQL Editor.
+El inicio de sesión requiere internet y que el curso se abra por http(s); no funciona con file://.
+
 PUBLICACIÓN
-Conserva la estructura de carpetas y los nombres de archivo al subirlo a un servidor estático. index.html debe quedar en la raíz del sitio. No requiere compilación, base de datos ni acceso al archivo .imscc original. Los archivos del iniciador local son opcionales para publicar el sitio.
+Conserva la estructura de carpetas y los nombres de archivo al subirlo a un servidor estático. index.html debe quedar en la raíz del sitio. No requiere compilación ni acceso al archivo .imscc original; las cuentas de estudiante usan Supabase (ver arriba). Los archivos del iniciador local son opcionales para publicar el sitio.

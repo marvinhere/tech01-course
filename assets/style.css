@@ -172,3 +172,23 @@ a.course-locked:not(.module-card):not(.lesson-row):not(.module-link):not(.toplin
 @media(max-width:1150px){.course-content .career-promo img{height:auto!important}}
 @media(max-width:760px){.course-content .career-promo h2{font-size:23px!important}}
 .footer-credit{margin:18px 0 0;padding-top:14px;border-top:1px solid #d7e4cb;font-size:12px;line-height:1.5;color:#49623e}.footer-credit a{color:#19553e;font-weight:700;text-decoration:underline;text-underline-offset:2px}.footer-credit a:hover{color:#24724f}
+
+/* Inicio de sesión con Google y cuenta del estudiante (assets/cloud-sync.js) */
+html.auth-gate body>*:not(.auth-screen){display:none!important}
+.auth-screen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:#f4f8f1;overflow-y:auto}
+.auth-card{width:100%;max-width:420px;background:#fff;border:1.5px solid #414042;box-shadow:6px 6px 0 #17b53c;padding:34px 28px;text-align:center}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;font-weight:800;margin-bottom:22px}
+.auth-brand .campus-logo{height:48px;width:auto}
+.auth-card h1{font-size:24px;line-height:1.25;margin:0 0 10px;color:#414042}
+.auth-lead{color:#626262;margin:0 0 24px}
+.auth-google{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 18px;background:#fff;color:#1f1f1f;border:1px solid #747775;border-radius:8px;font-weight:700;font-size:15px}
+.auth-google:hover{background:#f2f7f2}
+.auth-google:disabled{opacity:.6;cursor:progress}
+.auth-msg{min-height:1.6em;margin:14px 0 0;color:#626262;font-size:14px}
+.auth-screen[data-mode="error"] .auth-msg{color:#b3261e}
+.auth-screen[data-mode="error"] .auth-google{display:none}
+.account-box{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:12px;line-height:1.4}
+.account-status[data-state="offline"]{color:#b3261e}
+.account-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-signout{align-self:flex-start;padding:0;background:none;border:0;color:inherit;text-decoration:underline;font-size:12px}
+.auth-legal{margin:18px 0 0;font-size:12px}.auth-legal a{color:#626262;text-decoration:underline}
