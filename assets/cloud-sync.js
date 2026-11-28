@@ -34,8 +34,13 @@
     }
   };
 
+  // Páginas que se pueden ver sin iniciar sesión (el inicio muestra el botón en el navbar).
+  const PUBLIC_PAGES = new Set(['index.html', 'privacidad.html']);
+  const isPublic = PUBLIC_PAGES.has(location.pathname.split('/').pop() || 'index.html');
+
   // Sin sesión guardada se oculta el curso desde el primer momento (CSS: html.auth-gate).
-  const startedGated = !ls.get(AUTH_KEY);
+  const hadToken = !!ls.get(AUTH_KEY);
+  const startedGated = !isPublic && !hadToken;
   if (startedGated) document.documentElement.classList.add('auth-gate');
 
   const domReady = new Promise(resolve => {
@@ -226,7 +231,7 @@
         '<p class="auth-lead">Entra con tu cuenta de Google. Tu avance queda guardado en tu cuenta y puedes continuar desde cualquier computadora.</p>' +
         '<button type="button" class="auth-google">' + GOOGLE_ICON + '<span>Continuar con Google</span></button>' +
         '<p class="auth-msg" role="status" aria-live="polite"></p>' +
-        '<p class="auth-legal"><a href="privacidad.html">Política de privacidad</a></p></div>';
+        '<p class="auth-legal"><a href="index.html">← Volver al inicio</a> · <a href="privacidad.html">Política de privacidad</a></p></div>';
       if (brand) screen.querySelector('.auth-brand').innerHTML = brand.innerHTML;
       screen.querySelector('.auth-google').addEventListener('click', signIn);
       document.body.append(screen);
@@ -271,14 +276,53 @@
       : '✓ Avance guardado en tu cuenta';
   }
 
-  async function signIn() {
-    const button = screen && screen.querySelector('.auth-google');
+  // Botón del navbar: "Iniciar sesión" sin cuenta, o nombre + "Salir" con la sesión abierta.
+  function renderNav() {
+    const header = document.querySelector('header');
+    if (!header || header.querySelector('.nav-auth')) return;
+    let el;
+    if (user) {
+      el = document.createElement('div');
+      el.className = 'nav-auth nav-user';
+      el.innerHTML = '<span class="nav-user-name"></span><button type="button" class="nav-signout">Salir</button>';
+      const p = profile();
+      const name = el.querySelector('.nav-user-name');
+      name.textContent = String(p.full_name || p.email || '').split(' ')[0];
+      name.title = p.email || '';
+      el.querySelector('.nav-signout').addEventListener('click', signOut);
+    } else {
+      el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'nav-auth nav-login';
+      el.setAttribute('aria-label', 'Iniciar sesión con Google');
+      el.innerHTML = GOOGLE_ICON + '<span>Iniciar sesión</span>';
+      el.addEventListener('click', signIn);
+    }
+    const search = header.querySelector('.search-trigger');
+    const menu = header.querySelector('.mobile-menu');
+    if (search) search.after(el); else if (menu) menu.before(el); else header.append(el);
+  }
+
+  function notice(text) {
+    const el = document.createElement('div');
+    el.className = 'lock-toast is-visible';
+    el.setAttribute('role', 'status');
+    el.textContent = text;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+
+  async function signIn(event) {
+    const button = (event && event.currentTarget) || (screen && screen.querySelector('.auth-google'));
     if (button) button.disabled = true;
     const { error } = await client.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } }
     });
-    if (error) showGate('login', 'No se pudo iniciar sesión: ' + error.message);
+    if (!error) return;
+    if (button) button.disabled = false;
+    if (screen) showGate('login', 'No se pudo iniciar sesión: ' + error.message);
+    else notice('No se pudo iniciar sesión: ' + error.message);
   }
 
   async function signOut() {
@@ -303,6 +347,8 @@
   }
 
   async function start() {
+    // Mientras carga la librería de Supabase, la página protegida no queda en blanco.
+    if (startedGated) domReady.then(() => { if (!user && !screen) showGate('loading', 'Cargando…'); });
     try {
       await loadSdk();
     } catch (e) {
@@ -323,8 +369,10 @@
     const session = data && data.session;
     await domReady;
     if (!session) {
-      if (error && !startedGated) { setStatus('offline'); return; } // sin internet: se sigue con la copia local
-      showGate('login', oauthError ? 'No se pudo iniciar sesión: ' + oauthError : '');
+      if (error && hadToken) { setStatus('offline'); return; } // sin internet: se sigue con la copia local
+      const message = oauthError ? 'No se pudo iniciar sesión: ' + oauthError : '';
+      if (isPublic) { renderNav(); if (message) notice(message); return; }
+      showGate('login', message);
       return;
     }
     user = session.user;
@@ -336,6 +384,7 @@
 
     if (startedGated) showGate('loading');
     renderAccount();
+    renderNav();
     client.auth.onAuthStateChange(event => {
       if (event === 'SIGNED_OUT' && !signingOut) { clearLocal(); location.reload(); }
     });
