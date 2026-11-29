@@ -320,3 +320,16 @@ html.auth-gate body>*:not(.auth-screen){display:none!important}
   .cert-page,.cert-main{margin:0;padding:0;max-width:none;background:#fff}
   .cert{width:297mm;height:210mm;aspect-ratio:auto;border:0;box-shadow:none;padding:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Agradecimientos antes de enviar el proyecto final (assets/entrega.js) */
+.entrega-gracias{width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1.5px solid #414042;box-shadow:6px 6px 0 #17b53c;background:#fff;color:#414042}
+.entrega-gracias::backdrop{background:rgba(20,53,29,.55)}
+.gracias-card{padding:28px 24px;text-align:center}
+.gracias-jack{display:block;width:auto;height:170px;margin:0 auto 12px}
+.gracias-card h2{margin:0 0 8px;font-size:24px;color:#14351d}
+.gracias-lead{margin:0 0 18px;color:#626262}
+.gracias-credits{padding:18px;background:#f4f8f1;border-bottom:4px solid #17b53c;margin-bottom:20px}
+.gracias-credits h3{margin:0 0 6px;font-size:18px;color:#14351d}
+.gracias-credits p{margin:0;font-size:14px;color:#626262}
+.gracias-names{list-style:none;margin:12px 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-weight:700;font-size:16px;color:#03893d}
+.gracias-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
