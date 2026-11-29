@@ -21,7 +21,7 @@
 
   async function load() {
     const [p, e, c] = await Promise.all([
-      client.from('student_progress').select('user_id,full_name,email,data,updated_at'),
+      client.from('student_progress').select('user_id,full_name,email,data,updated_at,lugar_estudio,edad,grado,registrado_at'),
       client.from('entregas').select('*').order('enviado_at', { ascending: false }),
       client.from('certificados').select('codigo,user_id,nombre')
     ]);
@@ -91,13 +91,19 @@
       const tr = el('tr');
       const who = el('td');
       who.append(el('b', null, s.full_name || s.email || '—'), el('small', null, s.email || ''));
+      const reg = el('td');
+      if (s.registrado_at) {
+        reg.append(el('b', null, s.lugar_estudio || '—'),
+          el('small', null, [s.grado, s.edad != null ? s.edad + ' años' : ''].filter(Boolean).join(' · ')),
+          el('small', null, 'Registrado: ' + fecha(s.registrado_at)));
+      } else reg.append(el('small', null, 'Sin completar'));
       const prog = el('td');
       const pct = total ? Math.round(done / total * 100) : 0;
       const bar = el('progress'); bar.max = 100; bar.value = pct;
       prog.append(bar, el('small', null, total ? done + ' de ' + total + ' páginas · ' + pct + ' %' : done + ' páginas'));
       const proj = el('td');
       proj.append(el('span', 'estado-badge is-' + (ent ? ent.estado : 'sin'), ent ? ESTADOS[ent.estado] : 'Sin entregar'));
-      tr.append(who, prog, el('td', null, quiz), proj, el('td', null, fecha(s.updated_at)));
+      tr.append(who, reg, prog, el('td', null, quiz), proj, el('td', null, fecha(s.updated_at)));
       return tr;
     }));
   }

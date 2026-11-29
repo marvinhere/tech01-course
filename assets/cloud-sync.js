@@ -21,7 +21,8 @@
   const SYNCED_AT = 'tech01-synced-at'; // updated_at del servidor en la última sincronización
   const PROGRESS = 'tech01-progress-v1';
   const RELOAD_FLAG = 'tech01-sync-reload';
-  const LOCAL_ONLY = new Set(['tech01-admin', OWNER, SYNCED_AT]);
+  const PERFIL = 'tech01-perfil';       // copia local del registro del estudiante (evita pedirlo en cada página)
+  const LOCAL_ONLY = new Set(['tech01-admin', OWNER, SYNCED_AT, PERFIL]);
   const isSynced = key => typeof key === 'string' && !LOCAL_ONLY.has(key) && !key.startsWith('sb-');
 
   // Acceso directo a localStorage, sin pasar por los avisos de cambios del curso.
@@ -118,16 +119,17 @@
     return out;
   }
   function clearLocal() {
-    ls.keys().forEach(k => { if (isSynced(k) || k === OWNER || k === SYNCED_AT) ls.remove(k); });
+    ls.keys().forEach(k => { if (isSynced(k) || k === OWNER || k === SYNCED_AT || k === PERFIL) ls.remove(k); });
   }
 
   /* ---------- Sincronización ---------- */
-  let client = null, user = null, ready = false, timer = 0, running = null, again = false, signingOut = false;
+  let client = null, user = null, perfil = null, ready = false, timer = 0, running = null, again = false, signingOut = false;
   const deleted = new Set();
 
   function profile() {
     const meta = (user && user.user_metadata) || {};
-    return { email: user.email || meta.email || null, full_name: meta.full_name || meta.name || user.email || null };
+    const name = (perfil && perfil.full_name) || meta.full_name || meta.name || user.email || null;
+    return { email: user.email || meta.email || null, full_name: name };
   }
 
   async function runSync() {
@@ -157,7 +159,8 @@
       mergedKeys.some(k => !same(remote[k], merged[k]));
     if (remoteChanged) {
       const up = await client.from(TABLE)
-        .upsert({ user_id: user.id, ...profile(), data: toCloud(merged) })
+        // full_name no se envía: lo escribe el estudiante en el registro (y es el del certificado).
+        .upsert({ user_id: user.id, email: profile().email, data: toCloud(merged) })
         .select('updated_at').single();
       if (up.error) { pending.forEach(k => deleted.add(k)); throw up.error; }
       ls.set(SYNCED_AT, up.data.updated_at);
@@ -250,6 +253,102 @@
   function hideGate() {
     document.documentElement.classList.remove('auth-gate');
     if (screen) { screen.remove(); screen = null; }
+  }
+
+  /* ---------- Registro del estudiante (solo la primera vez) ---------- */
+  async function loadPerfil() {
+    const cached = parse(ls.get(PERFIL) || '');
+    if (cached.ok && isObj(cached.value) && cached.value.id === user.id) return cached.value;
+    const res = await client.from(TABLE).select('full_name,registrado_at').eq('user_id', user.id).maybeSingle();
+    if (res.error) return null; // sin conexión (o falta supabase/registro.sql): no se bloquea el curso
+    const row = res.data || {};
+    if (!row.registrado_at) return { id: user.id, registrado: false };
+    const out = { id: user.id, registrado: true, full_name: row.full_name };
+    ls.set(PERFIL, JSON.stringify(out));
+    return out;
+  }
+
+  function showRegistro() {
+    return new Promise(resolve => {
+      document.documentElement.classList.add('auth-gate');
+      if (screen) screen.remove();
+      screen = document.createElement('div');
+      screen.className = 'auth-screen';
+      screen.dataset.mode = 'registro';
+      screen.setAttribute('role', 'dialog');
+      screen.setAttribute('aria-modal', 'true');
+      screen.setAttribute('aria-labelledby', 'authTitle');
+      screen.innerHTML = '<div class="auth-card registro-card"><div class="auth-brand"></div>' +
+        '<h1 id="authTitle">Completa tu registro</h1>' +
+        '<p class="auth-lead">Antes de empezar, cuéntanos un poco sobre ti. Solo se pide una vez.</p>' +
+        '<form class="registro-form" novalidate>' +
+          '<label class="registro-field"><span>Nombre completo</span>' +
+            '<input name="nombre" type="text" autocomplete="name" maxlength="120" required></label>' +
+          '<div class="registro-aviso" role="note"><b>Importante:</b> tu certificado se generará con el nombre exactamente como lo escribas aquí. ' +
+            'Revisa mayúsculas, tildes y apellidos.' +
+            '<span class="registro-preview">En tu certificado aparecerá: <b class="registro-preview-name">—</b></span></div>' +
+          '<fieldset class="registro-field"><legend>Lugar de estudio</legend>' +
+            '<label class="registro-option"><input type="radio" name="lugar" value="UVG" required> Universidad del Valle de Guatemala (UVG)</label>' +
+            '<label class="registro-option"><input type="radio" name="lugar" value="otro"> Otro</label>' +
+            '<input name="lugar_otro" type="text" maxlength="150" placeholder="Escribe el nombre de tu colegio o universidad" aria-label="Nombre de tu lugar de estudio" hidden>' +
+          '</fieldset>' +
+          '<div class="registro-row">' +
+            '<label class="registro-field"><span>Edad</span><input name="edad" type="number" inputmode="numeric" min="8" max="99" required></label>' +
+            '<label class="registro-field"><span>Grado actual</span><input name="grado" type="text" maxlength="80" placeholder="Ej.: 5.º bachillerato" required></label>' +
+          '</div>' +
+          '<button type="submit" class="auth-submit">Guardar y continuar</button>' +
+          '<p class="auth-msg" role="status" aria-live="polite"></p>' +
+        '</form>' +
+        '<p class="auth-legal">¿No eres tú? <button type="button" class="registro-signout">Cerrar sesión</button> · <a href="privacidad.html">Política de privacidad</a></p></div>';
+      const brand = document.querySelector('header .brand');
+      if (brand) screen.querySelector('.auth-brand').innerHTML = brand.innerHTML;
+      document.body.append(screen);
+
+      const form = screen.querySelector('form');
+      const f = form.elements;
+      const msg = screen.querySelector('.auth-msg');
+      const preview = screen.querySelector('.registro-preview-name');
+      const clean = v => String(v || '').trim().replace(/\s+/g, ' ');
+      const updatePreview = () => { preview.textContent = clean(f.nombre.value) || '—'; };
+      const meta = user.user_metadata || {};
+      f.nombre.value = meta.full_name || meta.name || '';
+      updatePreview();
+      f.nombre.addEventListener('input', updatePreview);
+      form.addEventListener('change', () => {
+        const otro = f.lugar.value === 'otro';
+        f.lugar_otro.hidden = !otro;
+        f.lugar_otro.required = otro;
+        if (otro && document.activeElement && document.activeElement.value === 'otro') f.lugar_otro.focus();
+      });
+      screen.querySelector('.registro-signout').addEventListener('click', signOut);
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const nombre = clean(f.nombre.value);
+        const lugar = f.lugar.value === 'otro' ? clean(f.lugar_otro.value) : f.lugar.value;
+        const edad = Number(f.edad.value);
+        const grado = clean(f.grado.value);
+        const fail = (text, input) => { screen.dataset.mode = 'error-registro'; msg.textContent = text; if (input) input.focus(); };
+        if (nombre.length < 3) return fail('Escribe tu nombre completo.', f.nombre);
+        if (!f.lugar.value) return fail('Elige tu lugar de estudio.', f.lugar[0]);
+        if (lugar.length < 2) return fail('Escribe el nombre de tu lugar de estudio.', f.lugar_otro);
+        if (!Number.isInteger(edad) || edad < 8 || edad > 99) return fail('Escribe una edad válida.', f.edad);
+        if (!grado) return fail('Indica tu grado actual.', f.grado);
+
+        const button = form.querySelector('.auth-submit');
+        button.disabled = true;
+        screen.dataset.mode = 'registro';
+        msg.textContent = 'Guardando tu registro…';
+        const { error } = await client.rpc('registrar_perfil', { p_nombre: nombre, p_lugar: lugar, p_edad: edad, p_grado: grado });
+        if (error) { button.disabled = false; return fail('No se pudo guardar: ' + error.message); }
+        const out = { id: user.id, registrado: true, full_name: nombre };
+        ls.set(PERFIL, JSON.stringify(out));
+        screen.remove();
+        screen = null;
+        resolve(out);
+      });
+      f.nombre.focus();
+    });
   }
 
   let statusEl = null;
@@ -409,7 +508,11 @@
     if (owner && owner !== user.id) { clearLocal(); }
     ls.set(OWNER, user.id);
 
-    if (startedGated) showGate('loading');
+    perfil = await loadPerfil();
+    let registeredNow = false;
+    if (perfil && !perfil.registrado) { perfil = await showRegistro(); registeredNow = true; }
+
+    if (startedGated || registeredNow) showGate('loading');
     renderAccount();
     renderNav();
     client.auth.onAuthStateChange(event => {
