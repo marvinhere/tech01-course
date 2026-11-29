@@ -174,7 +174,16 @@ a.course-locked:not(.module-card):not(.lesson-row):not(.module-link):not(.toplin
 .footer-credit{margin:18px 0 0;padding-top:14px;border-top:1px solid #d7e4cb;font-size:12px;line-height:1.5;color:#49623e}.footer-credit a{color:#19553e;font-weight:700;text-decoration:underline;text-underline-offset:2px}.footer-credit a:hover{color:#24724f}
 
 /* Inicio de sesión con Google y cuenta del estudiante (assets/cloud-sync.js) */
-html.auth-gate body>*:not(.auth-screen){display:none!important}
+html.auth-gate body>*:not(.auth-screen):not(.consent-screen){display:none!important}
+html.consent-gate body>*:not(.consent-screen){display:none!important}
+.consent-screen{position:fixed;inset:0;z-index:101;display:flex;align-items:safe center;justify-content:center;padding:16px;background:#f4f8f1;overflow-y:auto}
+.consent-card{max-width:520px}
+.consent-list{margin:0 0 18px;padding-left:20px;text-align:left;font-size:14px;line-height:1.55;color:#414042}
+.consent-list li{margin-bottom:8px}
+.consent-check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14px;margin-bottom:16px;cursor:pointer}
+.consent-check input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#17b53c}
+.consent-check a{color:#14351d;font-weight:700;text-decoration:underline}
+.consent-card .auth-submit{width:100%}
 .auth-screen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:#f4f8f1;overflow-y:auto}
 .auth-card{width:100%;max-width:420px;background:#fff;border:1.5px solid #414042;box-shadow:6px 6px 0 #17b53c;padding:34px 28px;text-align:center}
 .auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;font-weight:800;margin-bottom:22px}

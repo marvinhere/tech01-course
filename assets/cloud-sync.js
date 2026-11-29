@@ -22,7 +22,7 @@
   const PROGRESS = 'tech01-progress-v1';
   const RELOAD_FLAG = 'tech01-sync-reload';
   const PERFIL = 'tech01-perfil';       // copia local del registro del estudiante (evita pedirlo en cada página)
-  const LOCAL_ONLY = new Set(['tech01-admin', OWNER, SYNCED_AT, PERFIL]);
+  const LOCAL_ONLY = new Set(['tech01-admin', 'tech01-consent', OWNER, SYNCED_AT, PERFIL]);
   const isSynced = key => typeof key === 'string' && !LOCAL_ONLY.has(key) && !key.startsWith('sb-');
 
   // Acceso directo a localStorage, sin pasar por los avisos de cambios del curso.

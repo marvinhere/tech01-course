@@ -8,7 +8,8 @@ alter table public.student_progress
   add column if not exists lugar_estudio text,
   add column if not exists edad          int,
   add column if not exists grado         text,
-  add column if not exists registrado_at timestamptz;
+  add column if not exists registrado_at timestamptz,
+  add column if not exists acepta_politicas_at timestamptz;
 
 -- La fecha de registro la pone el servidor y no se puede cambiar después.
 create or replace function public.tech01_keep_registrado_at()
@@ -46,11 +47,12 @@ begin
   if p_edad is null or p_edad < 8 or p_edad > 99 then raise exception 'Escribe una edad válida.'; end if;
   if length(grado) < 1 or length(grado) > 80 then raise exception 'Indica tu grado actual.'; end if;
 
-  insert into public.student_progress (user_id, email, full_name, lugar_estudio, edad, grado, registrado_at)
-  values (uid, auth.jwt() ->> 'email', nombre, lugar, p_edad, grado, now())
+  insert into public.student_progress as sp (user_id, email, full_name, lugar_estudio, edad, grado, registrado_at, acepta_politicas_at)
+  values (uid, auth.jwt() ->> 'email', nombre, lugar, p_edad, grado, now(), now())
   on conflict (user_id) do update
     set full_name = excluded.full_name, lugar_estudio = excluded.lugar_estudio,
-        edad = excluded.edad, grado = excluded.grado, registrado_at = excluded.registrado_at
+        edad = excluded.edad, grado = excluded.grado, registrado_at = excluded.registrado_at,
+        acepta_politicas_at = coalesce(sp.acepta_politicas_at, now())
   returning registrado_at into fecha;
   return fecha;
 end;
@@ -74,6 +76,7 @@ select
   p.lugar_estudio                                                     as lugar_estudio,
   p.edad                                                              as edad,
   p.grado                                                             as grado,
-  p.registrado_at                                                     as fecha_registro
+  p.registrado_at                                                     as fecha_registro,
+  p.acepta_politicas_at                                               as acepta_politicas
 from public.student_progress p
 order by p.full_name;
