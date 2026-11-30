@@ -318,6 +318,7 @@ html.consent-gate body>*:not(.consent-screen){display:none!important}
 .cert-foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
 .cert-sign{display:flex;flex-direction:column;align-items:center;font-size:1.3cqw;min-width:28cqw}
 .cert-sign b{font-size:1.5cqw}
+.cert-signature{width:20cqw;height:auto;margin-bottom:-2.2cqw;position:relative;z-index:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cert-line{width:100%;border-top:1.5px solid #414042;margin-bottom:.6cqw}
 .cert-verify{display:flex;align-items:center;gap:1.4cqw;text-align:left;font-size:1.1cqw;color:#626262}
 .cert-verify img{width:8cqw;height:8cqw;image-rendering:pixelated}
