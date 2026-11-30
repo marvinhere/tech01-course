@@ -41,8 +41,12 @@
     button.addEventListener('click', () => {
       try { localStorage.setItem(KEY, JSON.stringify({ v: VERSION, at: new Date().toISOString() })); } catch (e) { /* nada */ }
       screen.remove();
+      behind.forEach(el => el.removeAttribute('inert'));
       document.documentElement.classList.remove('consent-gate');
     });
+    // El curso se ve detrás del modal, pero no se puede usar hasta aceptar.
+    const behind = [...document.body.children].filter(el => !el.hasAttribute('inert'));
+    behind.forEach(el => el.setAttribute('inert', ''));
     document.body.append(screen);
     check.focus();
   }
