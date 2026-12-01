@@ -17,6 +17,7 @@
   const bar = gate.querySelector('[data-gate-bar]');
   const message = gate.querySelector('[data-gate-msg]');
   let passed = 0;
+  let unlocked = false; // la actividad lo activa cuando el estudiante falla dos veces (p. ej. Arduino)
   let autoMarked = false;
 
   if (completion) {
@@ -29,6 +30,7 @@
   function fromStorage() {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      if (saved && saved.unlocked === true) unlocked = true;
       if (saved && typeof saved.passed === 'number') return saved.passed;
       let n = 0;
       for (let i = 0; i < total; i++) if (saved[i]) n++;
@@ -42,8 +44,8 @@
 
   function apply() {
     const passedAll = passed >= total;
-    const admin = isAdmin() && !passedAll;
-    const done = passedAll || admin;
+    const admin = isAdmin() && !passedAll && !unlocked;
+    const done = passedAll || unlocked || admin;
     if (count) count.textContent = passed + ' / ' + total;
     if (bar) { bar.max = total; bar.value = passed; }
     if (message) {
@@ -61,15 +63,19 @@
       if (done) link.removeAttribute('tabindex'); else link.setAttribute('tabindex', '-1');
     });
     if (admin && message) message.textContent = 'Modo administrador: actividad desbloqueada sin completar los ' + unit + '.';
-    if (passedAll && !autoMarked) {
+    if (unlocked && !passedAll && message) message.textContent = 'Fallaste dos veces, así que ya puedes seguir con la siguiente lección. Vuelve cuando quieras para terminar los ' + unit + ' que faltan.';
+    if ((passedAll || unlocked) && !autoMarked) {
       autoMarked = true;
       if (button && button.getAttribute('aria-pressed') !== 'true') button.click();
     }
   }
 
-  function update(value) {
+  function update(value, unlock) {
     const n = Math.min(total, Math.max(0, Number(value) || 0));
-    if (n > passed) { passed = n; apply(); }
+    let changed = false;
+    if (n > passed) { passed = n; changed = true; }
+    if (unlock === true && !unlocked) { unlocked = true; changed = true; }
+    if (changed) apply();
   }
 
   // Impide avanzar mientras la actividad esté bloqueada.
@@ -88,10 +94,10 @@
     if (!frame || event.source !== frame.contentWindow) return;
     const data = event.data;
     if (!data || (data.type !== 'tech01-robi' && data.type !== 'tech01-activity') || data.game !== game) return;
-    update(data.passed);
+    update(data.passed, data.unlocked);
   });
   // Si el juego se abre en otra pestaña, el avance llega por el almacenamiento compartido.
-  window.addEventListener('storage', event => { if (event.key === key) update(fromStorage()); });
+  window.addEventListener('storage', event => { if (event.key === key) { const n = fromStorage(); update(n, unlocked); apply(); } });
   window.addEventListener('tech01-admin-change', apply);
 
   passed = fromStorage();

@@ -510,7 +510,7 @@ function evalElectrical(){
  });
  sim.ledB=B;sim.d13=sim.running&&sim.pins[13]&&sim.pins[13].mode===1&&!!sim.pins[13].val;
 }
-function burnMsg(c){out(`✕ ${compLabel(c)} se quemó: quedó conectado entre un pin en HIGH y GND sin resistencia. Detén la simulación, agrega la resistencia de 220 Ω y reemplaza el LED.`,'e');toast(`💥 ¡${compLabel(c)} se quemó! Faltaba la resistencia.`,'bad');setTimeout(()=>{validate();save();updateLive();},0);}
+function burnMsg(c){out(`✕ ${compLabel(c)} se quemó: quedó conectado entre un pin en HIGH y GND sin resistencia. Detén la simulación, agrega la resistencia de 220 Ω y reemplaza el LED.`,'e');toast(`💥 ¡${compLabel(c)} se quemó! Faltaba la resistencia.`,'bad');fail(`💥 ${compLabel(c)} se quemó`);setTimeout(()=>{validate();save();updateLive();},0);}
 function readPin(p){const P=sim.pins[p];if(P.mode===1)return P.val;const I=E.info.get(E.find('ard:'+pinId(p)))||{};
  if(I.gnd||I.lo)return 0;if(I.hi)return 1;if(P.mode===2||P.val)return 1;
  if(!sim.warned['fl'+p]){sim.warned['fl'+p]=1;out(`⚠ D${p} está “flotando” (no está conectado a nada definido). Usa pinMode(${p}, INPUT_PULLUP).`,'w');}return 0;}
@@ -560,7 +560,7 @@ setInterval(()=>{const now=performance.now();const dt=now-(sim.last||now);sim.la
 async function startSim(){
  if(sim.running)return;
  const c=compile(S.code,true);if(!c.ok)return;
- validate();
+ validate();if(V.problems.length)fail('⚠️ Hay un cortocircuito o un LED sin resistencia');
  if(!S.comps.length)out('ℹ No hay componentes en el circuito: el programa correrá, pero no verás LEDs encenderse.','i');
  else if(!V.all4)out('ℹ El circuito aún no está completo (revisa el Paso 3 de la guía). La simulación corre igual.','i');
  sim.runId++;const my=sim.runId;
@@ -1073,9 +1073,17 @@ function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="sb
  const n=STEPS.slice(0,6).filter(s=>s.done()).length;$('#progPill').textContent=`Progreso ${n}/6`+(P().reto>=3?' ⭐':'');
  $('#prevStep').disabled=S.step===0;$('#nextStep').disabled=S.step===STEPS.length-1;reportProgress(n);}
 /* Avance para el curso TECH01: etapas obligatorias (1 a 6) superadas. */
-function reportProgress(n){const d={type:'tech01-activity',game:'arduino',passed:n,total:6};
- try{localStorage.setItem('tech01-arduino-avance',JSON.stringify({passed:n,total:6}));}catch(e){}
+function reportProgress(n){const unlocked=failCount()>=FAIL_LIMIT;const d={type:'tech01-activity',game:'arduino',passed:n,total:6,unlocked};
+ try{localStorage.setItem('tech01-arduino-avance',JSON.stringify({passed:n,total:6,unlocked}));}catch(e){}
  try{if(window.parent!==window)window.parent.postMessage(d,'*');}catch(e){}}
+/* Fallos: un LED quemado, un cortocircuito al iniciar la simulación, una respuesta incorrecta o pulsar
+   "Siguiente" sin completar una etapa obligatoria. Con 2 fallos se desbloquea el siguiente tema del curso;
+   el laboratorio sigue abierto para terminarlo después. */
+const FAIL_LIMIT=2;
+function failCount(){return S.fails||0;}
+function fail(reason){if(failCount()>=FAIL_LIMIT)return;S.fails=failCount()+1;save();
+ toast(S.fails>=FAIL_LIMIT?'🔓 Ya puedes seguir con el siguiente tema del curso. Vuelve cuando quieras para terminar el laboratorio.':reason+'. Llevas 1 fallo: si vuelves a fallar, podrás seguir con el curso y terminar el laboratorio después.',S.fails>=FAIL_LIMIT?'ok':'bad');
+ clearTimeout(tT);tT=setTimeout(()=>$('#toast').className='',6000);renderSteps();}
 function renderStep(){const st=STEPS[S.step];$('#stepBody').innerHTML=st.html();$('#stepBody').scrollTop=0;
  const b=$('#stepBody');
  b.querySelectorAll('[data-quiz]').forEach(i=>i.value=P().quiz[i.dataset.quiz]||'');
@@ -1090,7 +1098,10 @@ function markInputs(){const b=$('#stepBody');
 function updateLive(){if(S.step===2){const sn=document.querySelector('#stepBody .subnav');if(sn){const sub=S.sub3||0;sn.innerHTML=SUB3.map((t,i)=>`<button class="${i===sub?'cur':''} ${sub3Done(i)?'done':''}" data-sub="${i}" title="${t}">${sub3Done(i)?'✓ ':''}3.${i+1}</button>`).join('');}}document.querySelectorAll('[data-live]').forEach(el=>{const f=LIVE[el.dataset.live];if(f)el.innerHTML=f();});markInputs();renderSteps();}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;S.step=+b.dataset.step;save();renderStep();render();});
 $('#prevStep').onclick=()=>{if(S.step>0){S.step--;save();renderStep();render();}};
-$('#nextStep').onclick=()=>{if(S.step<STEPS.length-1){S.step++;save();renderStep();render();}};
+$('#nextStep').onclick=()=>{if(S.step<6&&!STEPS[S.step].done())fail('Avanzaste sin completar el paso '+(S.step+1));if(S.step<STEPS.length-1){S.step++;save();renderStep();render();}};
+$('#stepBody').addEventListener('change',e=>{const t=e.target;const v=norm(t.value);if(!v)return;
+ if(t.dataset.quiz==='q3'||t.dataset.quiz==='q6'){if(v!==(t.dataset.quiz==='q3'?'0011':'0110'))fail('Respuesta incorrecta');}
+ else if(t.dataset.tb){const k=t.dataset.tb;if(!tableRow(k.slice(0,-1))[k.slice(-1)])fail('Respuesta incorrecta en la tabla');}});
 $('#stepBody').addEventListener('input',e=>{const t=e.target;
  if(t.dataset.quiz)P().quiz[t.dataset.quiz]=t.value;else if(t.dataset.tb)P().table[t.dataset.tb]=t.value;else if(t.dataset.rf!==undefined)P().refl[+t.dataset.rf]=t.value;else if(t.dataset.retoq)P().retoQ=t.value;else if(t.dataset.name)P().name=t.value;else return;
  save();updateLive();});
